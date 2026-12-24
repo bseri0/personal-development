@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Career pull finder</title>
+<meta name="claude:search" content="An interactive career self-assessment quiz. A person answers five short rounds about energy, interests, puzzles, work style and values, gets observations after each round, then sees a profile with three career matches and the case against each. Coral page with a six-petal flower chart. Similar to a career aptitude test, Holland Code quiz or personality quiz.">
+<meta property="og:title" content="What kind of work pulls you in?">
+<meta property="og:description" content="A free 10-minute career quiz. Get a profile and three career ideas, with the case against each one. No sign-up.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffb3a1,#2b1030);--ink:light-dark(#2b1030,#ffe9e2);--card:light-dark(#fff,#3d1c43);--acc:light-dark(#006b60,#6fe0cf);--on:light-dark(#fff,#1d0a21);--soft:light-dark(#ffe3db,#512a58)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(25px,4.4vw,34px)}h3{font-size:21px}
+h1:focus,h2:focus{outline:0}p{margin:0 0 1em;max-width:66ch}
+main{max-width:1080px;margin:auto;padding:clamp(20px,4vw,48px) max(5vw,16px)}
+button{font:600 17px/1.35 Figtree,system-ui,sans-serif;color:inherit;cursor:pointer;min-height:48px;border-radius:12px;border:2px solid transparent;padding:12px 18px}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.go{background:var(--acc);color:var(--on)}.go:disabled{opacity:.45;cursor:default}.quiet{background:none;border-color:currentColor}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><style>
+.start{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 48px;align-items:center}
+.flower{width:100%;max-width:460px;margin:auto;display:block}.flower text{font:600 15px Figtree,system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
+.small{font-size:15px}
+</style>
+<main id="app">
+<section class="start"><div><h1 tabindex="-1">What kind of work pulls you in?</h1>
+<p>Five short rounds on what absorbs you, what drains you and what you'd trade. After each round you'll see what your answers suggest. At the end you'll get a profile, three career matches, and the case against each one.</p></div></section>
+</main>
+<style>
+.quiz{max-width:720px;margin:auto}.bar{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin:8px 0 28px}.bar i{display:block;height:100%;background:var(--acc)}
+.opts{display:grid;gap:10px}.opts button{background:var(--card);text-align:left;width:100%}.opts button:hover{border-color:var(--acc)}.opts button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+label{display:block;font-weight:600;margin:20px 0 6px}textarea{width:100%;min-height:96px;font:16px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:12px}
+.note{background:var(--card);border-radius:18px;padding:clamp(18px,4vw,32px)}.note li{margin-bottom:12px}.note ul{padding-left:1.2em;margin:0}
+.res{display:grid;gap:40px}.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}.jobs article{background:var(--card);border-radius:18px;padding:22px}.jobs p{font-size:16px}.jobs p:last-child{margin:0}
+dl{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px 20px;margin:0}dt{font-weight:600}dd{margin:0}
+@media(max-width:520px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}}
+.next{background:var(--acc);color:var(--on);border-radius:18px;padding:clamp(20px,4vw,34px)}.next p:last-child{margin:0}
+blockquote{margin:0 0 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<script>
+{
+const T={R:'Making',I:'Investigating',A:'Creating',S:'Helping',E:'Leading',C:'Organizing'},K=Object.keys(T);
+const H={R:'Realistic',I:'Investigative',A:'Artistic',S:'Social',E:'Enterprising',C:'Conventional'};
+const COL={R:'#d9482b',I:'#00857a',A:'#c2307a',S:'#e8a200',E:'#7a3fb0',C:'#2f6fb5'};
+const VERB={R:'making or fixing something real',I:'working out why something is the way it is',A:'inventing something new',S:'helping people directly',E:'leading and winning people over',C:'putting things in order'};
+// option: [label, weights, tag]
+const Q=[
+{id:'absorb',r:0,q:'Think of a time, at any age, when you lost track of the hours. Which part had you hooked?',o:[['Making or fixing something with my hands','R3'],['Figuring out how or why something worked','I3'],['Inventing something that was my own','A3'],['Being there for someone, or teaching them','S3'],['Running the show or winning people over','E3'],['Getting something messy into perfect order','C3']],t:'What were you doing? (optional)'},
+{id:'free',r:0,q:"You have a free Saturday, no obligations, and nobody will ever know what you did. What pulls you first?",o:[['Fix, build, cook or grow something','R3'],['Dig into a topic or a mystery','I3'],['Write, draw, play or design','A3'],['Spend it with people I care about','S3'],['Start a side business or plan an event','E3'],['Sort out my home, files or finances','C3']]},
+{id:'payoff',r:0,q:'Something you worked on just succeeded. Which moment gives you the most private satisfaction?',o:[['Cracking the hard part','I3'],['Seeing the finished thing work','R3'],["Someone's day getting easier",'S3'],['Knowing nobody has done it quite this way','A3'],['Being the one who made it happen','E3'],['Knowing every detail is right','C3']]},
+{id:'drain',r:0,q:'Which work week would leave you most drained by Friday?',o:[['Back-to-back meetings','','m'],['The same routine every day','A1','r'],['Vague goals that keep shifting','C1','v'],['Working alone with no contact','S1','a'],['Persuading people and office politics','','p'],['Constant interruptions and emergencies','','u']]},
+{id:'same',r:1,q:'These six jobs pay the same and carry the same status. Which would you take?',o:[['Diagnose failures nobody can explain','I3 R1'],['Build or repair things people rely on','R3'],['Design how something looks, reads or feels','A3'],['Coach, teach or care for people','S3'],['Grow a business or lead a team','E3'],['Keep a complex operation running smoothly','C3']]},
+{id:'finish',r:1,q:"Halfway through a project, you've solved every hard part. Only straightforward finishing remains. What honestly happens?",o:[['I enjoy it; finishing is the reward','C1 R1','enjoy'],['I push through, but the fun is over','I1','push'],['It stalls and I start something new','A1 E1','stall'],['I add improvements to keep it fun','A1 R1','add']]},
+{id:'place',r:1,q:"Where would you most like to be at 10 a.m. on a typical workday?",o:[['In a workshop, kitchen, lab or studio','R1','s'],['Out and about, in different places','R1','f'],['At a desk, deep in focus','I1','d'],['In a room full of people','S1 E1','p']]},
+{id:'trap',r:1,q:"Which are you good at, and praised for, but would happily never do again?",o:[['Training or presenting','S-2','training and presenting'],['Paperwork, documents and records','C-2','paperwork and records'],['Managing or persuading people','E-2','managing and persuading'],["Fixing other people's stuff",'R-2',"fixing other people's things"],['Analysis and reports','I-2','analysis and reports'],['Creative work on demand','A-2','creative work on demand'],['None of these','','']],t:'What makes it wear on you? (optional)'},
+{id:'p1',r:2,q:'You stack 27 identical wooden blocks into a solid cube: 3 wide, 3 deep and 3 high. You paint the whole outside, including the bottom, then take it apart. How many blocks have paint on exactly two sides?',o:[['6'],['8'],['12'],['18']],x:2,why:'12. They are the middle block on each of the cube\'s 12 edges. The 8 corners have three painted sides.'},
+{id:'p2',r:2,q:'A restaurant must make sure anyone drinking beer is 21 or older. Four people each have one drink. Ana has a beer; you don\'t know her age. Ben has a cola; you don\'t know his age. Cara is 30; you can\'t see her drink. Dev is 17; you can\'t see his drink. Whom must you check?',o:[['Ana only'],['Ana and Cara'],['Ana and Dev'],['All four']],x:2,why:"Ana and Dev. Ana might be under 21, and Dev might have a beer. Ben can be any age with a cola, and Cara can drink anything."},
+{id:'p3',r:2,q:'You get 1,000 emails, and 10 are scams. Your filter flags all 10 scams, but it also wrongly flags 50 genuine emails. You open one flagged email at random. How likely is it to be a scam?',o:[['About 95 in 100'],['About 1 in 2'],['About 1 in 6'],['About 1 in 100']],x:2,why:'About 1 in 6. The filter flagged 60 emails in total, and 10 of them are scams.'},
+{id:'p4',r:2,q:'Smoke is a sign that there is a fire. Which pair has the same relationship, where the first thing is a sign of the second?',o:[['Footprints and a passerby'],['A key and a lock'],['A wheel and a car'],['An oven and bread']],x:0,why:'Footprints and a passerby. The others are a tool, a part and a source.'},
+{id:'liked',r:2,q:'Right or wrong, which puzzle did you enjoy most?',o:[['The painted blocks','R1 I1','the painted blocks'],['The restaurant check','I2','the restaurant check'],['The email filter','I1 C1','the email filter'],['The matching pair','A1 S1','the matching pair'],['None of them','','']]},
+{id:'people',r:3,q:'Which of these would you enjoy most, or mind least?',o:[['Solving a problem with one sharp colleague','I2','one sharp colleague at a time'],['Teaching someone who wants to learn','S2','people who want to learn'],['Supporting someone through a hard time','S3','people who need support'],['Leading a group toward a goal','E3','a group you can lead'],['Winning over a new customer','E2','new people to win over'],['None; I\'d rather work on my own','R1 C1','long stretches on your own']]},
+{id:'conflict',r:3,q:"You're sure you're right, but someone senior wants to go another way. What do you usually do?",o:[['Build the evidence and push back','I1','evidence'],['Say it once, then do it their way','C1','once'],['Look for a compromise','S1','middle'],['Rally others behind my view','E1','rally'],['Let it go; not worth the politics','','drop']]},
+{id:'press',r:3,q:'Which kind of pressure would you handle best, day after day?',o:[["Something's urgent and everyone's waiting",'R1 E1','urgent moments'],['Precision work where errors are costly','C2','careful, high-stakes detail'],['A long, hard problem with no answer yet','I2','long, hard problems'],['A blank page and a deadline','A2','a blank page and a deadline'],['People who are upset or struggling','S2','people having a hard day'],['Many small tasks at once','C1','many small tasks']]},
+{id:'struct',r:3,q:'Which kind of direction suits you best?',o:[['A clear goal, and freedom in how I get there','I1','a clear goal with freedom over the method'],['Clear steps I can follow and master','C2','clear steps you can master'],['An open field where I set the goal','A1 E1','room to set your own goal'],['Something different every day','R1 E1','a different challenge each day']]},
+{id:'risk',r:4,q:'For work that truly fit you, how much of a temporary pay cut could you manage for a year or two?',o:[['None; it must match what I earn now','',0],['A small one, up to about 10%','',1],['A moderate one, up to about 25%','',2],['A large one, if the path is strong','',3],["This doesn't apply to me right now",'',4]]},
+{id:'no',r:4,multi:1,q:'Which are genuine deal-breakers? Pick any that apply, or none.',o:[['Frequent overnight travel','','t'],['Nights, weekends or on-call','','n'],['Going back to school for a year or more','','e'],['Being on site every day','','o']]},
+{id:'legacy',r:4,q:'Ten years from now, which would you be proudest to say?',o:[["I'm the one they call when they're stuck",'I2 R1','being the expert people call'],['I built something that\'s mine','E2 A1','building something of your own'],['I made something people remember','A3','making something people remember'],["People's lives are better because of me",'S3',"improving people's lives"],['I kept something important running','C2 R1','keeping something important running'],['I gave my family security and time','C1 S1','security and time for your family']]},
+{id:'stop',r:4,q:'Is there work you secretly want to try? What has stopped you?',o:[['Money: I can\'t risk the income','','money'],['Not knowing how to find clients or openings','','find'],["I don't have the skills or credentials",'','skill'],["Doubt, or what others would think",'','doubt'],['No time','','time'],["I don't know what I want yet",'','unsure']],t:"What's the work? Write the first thing that comes to mind. (optional)"}
+];
+const ROUNDS=['Energy','Interests','Puzzles','Work style','Values and limits'];
+// name | weights | places | flags (t travel,n nights,e school,o on site) | drains | group | case against
+const J=`Automation or software developer|I3 R1 A1 C1|d||r|tech|You'd compete with experienced developers, and much of the job is maintaining old code.
+Data analyst|I3 C2|d||r|data|A lot of the time goes into cleaning data and explaining results to people who may not act on them.
+Research scientist or lab specialist|I3 R1|s d|e|a|sci|It usually takes years of study, and funding can be uncertain.
+Controls or industrial systems technician|R3 I3|s f|o n||techn|Breakdowns don't keep office hours, so on-call work is common.
+Engineer (mechanical, civil or electrical)|I3 R3 C1|d s|e||eng|Most roles require an accredited degree, and documentation is a large part of the work.
+Quality or root cause specialist|I3 C2 R1|d s|o|p|qual|You often deliver news people don't want, then have to persuade them to act.
+Cybersecurity analyst|I3 C1 R1|d|n|u|tech|Alerts can be repetitive, and entry-level openings are competitive.
+Electrician, plumber or HVAC technician|R3 I1 C1|f|o n e|u|trade|Apprenticeships take years, and the work is hard on the body.
+Mechanic or equipment repair specialist|R3 I2|s|o||techn|It's physical, tools can be your own expense, and customers can be impatient.
+Carpenter, cabinetmaker or maker|R3 A2|s f|o||craft|Income can be uneven, and custom work means finding customers.
+Chef or baker|R3 A2 E1|s|o n|u|food|Hours are long and often fall on evenings and weekends.
+Landscape or garden designer|A3 R3|f|o||craft|Work can be seasonal, and clients often have more ideas than budget.
+Land surveyor or mapping specialist|R3 I2 C2|f d|e||eng|Licensing takes time, and fieldwork happens in all weather.
+Graphic or product designer|A3 I1 E1|d||p|design|The field is competitive, and you'll defend your choices to people with strong opinions.
+User experience researcher|I3 S2 A2|d p||p|design|There are fewer openings than in design, and findings don't always change decisions.
+Writer, editor or content strategist|A3 I2|d||a|write|Pay varies widely, and AI tools are changing entry-level work.
+Architect or interior designer|A3 R2 I1|d f|e||craft|Architecture takes long training, and budgets and codes shape much of the design.
+Photographer or video producer|A3 R2 E1|f s|t n||media|Much of the job is finding clients, and events fill weekends.
+Teacher|S3 A1 E1 C1|p|o e|m|teach|Preparation and grading spill into your own time, and class sizes are out of your hands.
+Corporate trainer or learning designer|S3 A2 E1|p d||m|teach|Training budgets are often cut first, and attendance isn't always voluntary.
+Nurse or allied health professional|S3 I2 R1|p|o n e|u|health|It's physically and emotionally demanding, with licensing required.
+Occupational or physical therapist|S3 R2 I2|p s|o e||health|It requires a graduate degree or licensed training, plus plenty of record-keeping.
+Counselor or social worker|S3 A1 I1|p|e|u|care|The emotional load is real, caseloads can be heavy, and licensing takes time.
+Career or student advisor|S3 E1 C1|p d||m|care|Pay is often modest, and appointments can run back to back.
+Human resources specialist|S3 C2 E2|d p||p m|biz|You're often caught between what people need and what the organization wants.
+Nonprofit program manager|S3 E3 C1|p d||m p|biz|Funding is a constant worry, and roles can stretch far beyond the job description.
+Small business owner|E3 R1 A1 C1|f p|n|u v|own|Income is uncertain at first, and selling takes up more time than most people expect.
+Freelance specialist or consultant|E2 I3 A1|d||a v|own|You have to find your own clients, and income can swing from month to month.
+Sales or account manager|E3 S2|p f|t|p|sales|Targets reset constantly, and hearing "no" is part of every day.
+Marketing or brand manager|E3 A3|d p||m v|sales|Priorities shift often, and results can be hard to pin on your work.
+Real estate agent|E3 S1 C1 R1|f p|n|u|sales|Income is commission-based, and clients expect evenings and weekends.
+Project or operations manager|E3 C3|d p||m p|ops|You're responsible for results that depend on people you don't control.
+Event producer|E3 A2 C2|f p|t n|u|media|Pressure peaks at evenings and weekends, and one missed detail is very visible.
+Accountant or bookkeeper|C3 I1|d||r|fin|Busy seasons are intense, and some routes require exams.
+Financial or budget analyst|C3 I3 E1|d||r|fin|Deadlines are tight, and the numbers often serve decisions that were already made.
+Logistics or supply chain planner|C3 E1 I2 R1|d||u|ops|When something goes wrong anywhere in the chain, it lands on your desk.
+Paralegal or compliance specialist|C3 I2 S1|d||r|legal|Detail work is constant, and you often enforce rules you didn't write.
+Office or practice manager|C3 S2 E2|d p|o|u|ops|Everyone brings you their problems, and the good work is mostly invisible.
+Librarian, archivist or records specialist|C3 I2 S1 A1|d p|e||data|Openings are limited, and many library roles expect a master's degree.
+Building or safety inspector|C2 R3 I2|f|o||qual|Few people are glad to see you, and rules leave little room for judgment.
+Skilled machinist or lab technician|R3 C3 I1|s|o|r|techn|Tolerances are strict, and some shops run shifts.
+Emergency responder|R3 S3 E1|f|o n e||health|Shift work and difficult scenes take a toll on sleep and family life.`.split('\n').map(l=>{const[n,w,p,f,d,g,x]=l.split('|');return{n,w:vec(w),p:p.split(' '),f:f.split(' ').filter(Boolean),d:d.split(' ').filter(Boolean),g,x}});
+function vec(s){const v={};K.forEach(k=>v[k]=0);(s||'').split(' ').filter(Boolean).forEach(t=>v[t[0]]+=+t.slice(1));return v}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),app=document.getElementById('app'),low=s=>s.toLowerCase();
+const FLOW=[];ROUNDS.forEach((_,r)=>{Q.filter(q=>q.r===r).forEach(q=>FLOW.push(q));if(r<4)FLOW.push({sum:r})});
+let st={i:-1,a:{},n:{}};
+const by=id=>Q.find(q=>q.id===id),pick=id=>{const q=by(id),v=st.a[id];return v==null?null:q.o[v]},tag=id=>pick(id)?.[2],top1=id=>{const w=pick(id)?.[1];return w?w[0]:null};
+function score(max=9){const s=vec('');Q.forEach(q=>{if(q.multi||q.r>max||st.a[q.id]==null)return;const w=vec(q.o[st.a[q.id]][1]);K.forEach(k=>s[k]+=w[k])});K.forEach(k=>s[k]=Math.max(0,s[k]));return s}
+const rank=s=>[...K].sort((a,b)=>s[b]-s[a]);
+function corr(a,b){const m=o=>K.reduce((t,k)=>t+o[k],0)/6,x=m(a),y=m(b);let n=0,p=0,q=0;K.forEach(k=>{const u=a[k]-x,v=b[k]-y;n+=u*v;p+=u*u;q+=v*v});return p&&q?n/Math.sqrt(p*q):0}
+const NO={t:'overnight travel',n:'nights, weekends or on-call work',e:'a year or more of study',o:'being on site every day'};
+function matches(){const s=score(),no=(st.a.no||[]).map(i=>by('no').o[i][2]),dr=tag('drain'),pl=tag('place'),risk=tag('risk');
+ const all=J.map(j=>{const clash=j.f.filter(f=>no.includes(f));let v=corr(s,j.w)+(j.p.includes(pl)?.15:0)-.4*clash.length-(j.d.includes(dr)?.2:0)-(risk===0&&j.f.includes('e')?.15:0)+(tag('legacy')==='building something of your own'&&j.g==='own'?.2:0);return{j,v,clash,dr:j.d.includes(dr),pl:j.p.includes(pl)}}).sort((a,b)=>b.v-a.v);
+ const out=[];for(const m of all){if(!out.some(o=>o.j.g===m.j.g))out.push(m);if(out.length===3)break}return out}
+function flower(s){const m=Math.max(...K.map(k=>s[k]),1);return`<svg class="flower" viewBox="0 0 440 410" role="img" aria-label="${K.map(k=>T[k]+' '+Math.round(s[k]/m*100)+' of 100').join(', ')}">`+K.map((k,i)=>{const L=44+74*s[k]/m,w=20+22*s[k]/m,a=i*60,t=(a-90)*Math.PI/180;return`<path transform="translate(220 200) rotate(${a})" d="M0 0C${-w*1.5} ${-L*.45} ${-w} ${-L} 0 ${-L}C${w} ${-L} ${w*1.5} ${-L*.45} 0 0Z" fill="${COL[k]}"/><text x="${220+178*Math.cos(t)}" y="${205+176*Math.sin(t)}">${T[k]}</text>`}).join('')+'<circle cx="220" cy="200" r="17" fill="var(--ink)"/></svg>'}
+function notes(r){const s=score(r),k=rank(s),a=top1('absorb'),f=top1('free'),p=top1('payoff'),n=[];
+ if(r===0){const same=[a,f,p];
+  if(a===f&&f===p)n.push(`All three pointed the same way: <b>${low(T[a])}</b>. That's an unusually steady signal.`);
+  else if(new Set(same).size===2){const m=same.find((x,i)=>same.indexOf(x)!==i),o=same.find(x=>x!==m);n.push(`Your strongest thread so far is <b>${low(T[m])}</b>, with a pull toward ${low(T[o])}.`)}
+  else n.push(`Your answers point three ways: ${same.map(x=>low(T[x])).join(', ')}. That may mean you want a mix rather than one specialty.`);
+  if(a!==f)n.push(`There's a tension here. What absorbed you was ${VERB[a]}, but your free Saturday went to ${VERB[f]}. One may be the point and the other just how you get there.`);
+  n.push({m:'Meetings drain you. That says more about how work is run than about liking people.',r:'Routine drains you, so a job that starts out interesting may not stay that way.',v:"Vague goals drain you. Hard is fine, as long as you know what done looks like.",a:'Isolation drains you, so who you work with may matter as much as what you do.',p:"Persuasion and politics drain you. We'll check whether that's people, or only winning them over.",u:'Interruptions drain you. You may need protected time more than a different field.'}[tag('drain')])}
+ if(r===1){const j=top1('same');n.push(j===f?`With pay and status removed, you still chose ${low(T[j])}, matching your free Saturday. That's good evidence it's real.`:`With pay and status removed you chose ${low(T[j])}, but on your own time you chose ${low(T[f])}. What you enjoy and what you'd want as a job may differ.`);
+  n.push({enjoy:'You enjoy finishing. Plenty of people don\'t, and it makes you dependable in work where the last 10% matters.',push:'Your fun ends when the hard part does. Look for work with a steady supply of new problems.',stall:'You start more easily than you finish. Work with short projects, or a partner who closes things out, may suit you.',add:'You keep improving things to stay interested. That raises quality, but it can push back deadlines.'}[tag('finish')]);
+  n.push(tag('trap')?`You're good at ${tag('trap')} but would drop it. That's a common trap: people keep handing you what you do well, and careers drift that way.`:"You didn't name a skill you'd drop, so what you're good at and what you like may already line up.")}
+ if(r===2){const P=['p1','p2','p3','p4'].map(by),ok=P.filter(q=>st.a[q.id]===q.x).length;n.push(`You got ${ok} of 4. Four puzzles can't measure ability, so your score doesn't affect your matches.`);
+  P.forEach((q,i)=>n.push(`<b>${['Painted blocks','Restaurant check','Email filter','Matching pair'][i]}${st.a[q.id]===q.x?' (correct)':''}:</b> ${q.why}`));
+  n.push(tag('liked')?`You liked ${tag('liked')} most. Enjoyment is the useful part, so that does count a little.`:"You didn't enjoy any of them. That's useful too: abstract problem solving may not be what you want all day.")}
+ if(r===3){n.push(`You do best with <b>${tag('people')}</b>.`+(tag('drain')==='p'&&top1('people')!=='R'?" So people themselves don't seem to be what drains you. Having to win them over is.":''));
+  n.push({evidence:"When you disagree, you reach for evidence. You'll be happiest where evidence actually settles arguments.",once:'You say your piece and move on. That keeps the peace, but check that your best ideas are being heard.',middle:'You look for the middle ground. That\'s valuable on a team, as long as it isn\'t always you who gives way.',rally:'You build support for your view. That\'s a leadership instinct, whatever your title.',drop:"You let it go when it turns political. Notice whether that's peace or resignation."}[tag('conflict')]);
+  n.push(`You handle ${tag('press')} best, and you want ${tag('struct')}. Keep both in mind when you read a job ad.`);
+  if(tag('drain')==='v'&&tag('struct')==='room to set your own goal')n.push("One contradiction: vague goals drain you, yet you want to set your own. It may be other people's vagueness that bothers you.")}
+ return n.filter(Boolean)}
+const NOUN={R:'Maker',I:'Investigator',A:'Creator',S:'Guide',E:'Driver',C:'Organizer'},ADJ={R:'Hands-on',I:'Curious',A:'Inventive',S:'Caring',E:'Enterprising',C:'Methodical'};
+const BLIND={R:'You may start building before checking that it\'s the right thing to build.',I:'You may keep analyzing after a good enough answer is available.',A:'You may lose interest once the idea is proven.',S:'You may take care of everyone else\'s needs before your own.',E:'You may move faster than the people you need with you.',C:'You may polish the system when it\'s time to change it.'};
+const STEP={money:"Keep your income and run a small trial: set a fixed number of hours a week for 90 days, and decide in advance what result would make you continue.",find:"Offer one specific, small thing to three people you already know. If someone says yes, you've learned how to find the next one. If nobody does, you've learned it cheaply.",skill:"Before paying for a course, ask two people in the field which skills or credentials they'd actually look for. Then finish one small project that shows you can do it.",doubt:"Talk to one person already doing it, and ask what a bad week looks like. A real picture is easier to judge than an imagined one.",time:"Find two hours a week for one month and spend them on the smallest real version of the work. If you never use the hours, that tells you something too.",unsure:"Pick the match that made you most curious. Talk to one person who does it, then spend half a day trying a small piece of it."};
+let copyText='';
+function results(){const s=score(),k=rank(s),[x,y,z]=k,ms=matches(),title=`The ${ADJ[y]} ${NOUN[x]}`,close=s[x]-s[y]<=1;
+ const sum=`You're at your best when ${VERB[x]}, especially with some ${low(T[y])} in the mix.`;
+ const drain={m:'Back-to-back meetings',r:'Repeating the same routine',v:'Vague, shifting goals',a:'Working in isolation',p:'Persuasion and politics',u:'Constant interruptions'}[tag('drain')];
+ const cap=t=>t[0].toUpperCase()+t.slice(1);
+ const rows=[['Core drive',cap(VERB[top1('payoff')===top1('absorb')?top1('absorb'):x])],['Holland code',`${x}${y}${z}: ${H[x]}, ${H[y]}, ${H[z]}`],['Best conditions',cap(tag('struct'))+', and '+tag('people')],['What drains you',drain+(tag('trap')?'; also '+tag('trap')+", even though you're good at it":'')],['Deepest value',cap(tag('legacy'))],['Blind spot',BLIND[x]]];
+ const job=ms.map(({j,clash,dr,pl})=>{const w=K.filter(q=>j.w[q]>=2&&s[q]>0).sort((a,b)=>s[b]-s[a]).slice(0,2).map(q=>low(T[q]));
+  return{n:j.n,f:`It leans on your pull toward ${w.length?w.join(' and '):low(T[x])}`+(pl?', in the kind of setting you chose.':". The setting may differ from the one you picked."),x:j.x+(dr?' It can also involve the kind of week you said drains you.':'')+(clash.length?` It often means ${clash.map(c=>NO[c]).join(' and ')}, which you called a deal-breaker.`:'')}});
+ const risk=tag('risk'),money=risk===0?' Since a pay cut is off the table, look first for a version of this inside your current field or employer.':risk===3?' You have more room than most to take a risk, but the small test still comes first.':'';
+ const words=[['absorb','What absorbed you'],['trap','What wears on you'],['stop','What you secretly want to try']].filter(([i])=>(st.n[i]||'').trim());
+ copyText=[title,sum,'',...rows.map(r=>r.join(': ')),'','Career matches',...job.map((j,i)=>`${i+1}. ${j.n}\n   Why it fits: ${j.f}\n   Case against: ${j.x}`),'','Next step: '+STEP[tag('stop')]+money,'',...words.map(([i,l])=>l+': '+st.n[i].trim()),'','This is structured self-reflection, not a validated psychological test.'].join('\n');
+ app.innerHTML=`<div class="res"><section class="start"><div><h1 tabindex="-1">${title}</h1><p>${sum}</p>${close?`<p>Your top two pulls are nearly tied, so read yourself as both.</p>`:''}</div>${flower(s)}</section>
+ <section class="note"><h2>Your profile</h2><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></section>
+ <section><h2>Three matches worth exploring</h2><div class="jobs">${job.map(j=>`<article><h3>${j.n}</h3><p><b>Why it fits.</b> ${j.f}</p><p><b>The case against.</b> ${j.x}</p></article>`).join('')}</div></section>
+ <section class="next"><h2>Test it before you leap</h2><p>${STEP[tag('stop')]}${money}</p></section>
+ ${words.length?`<section><h2>In your own words</h2><p>This page can't interpret what you wrote. Read it next to your matches: does it support them, or argue with them?</p>${words.map(([i,l])=>`<h3>${l}</h3><blockquote>${esc(st.n[i].trim())}</blockquote>`).join('')}</section>`:''}
+ <section><h2>Does anything feel wrong?</h2><p>Trust that reaction. If a result annoys you, ask what it missed; that's often the most useful part. You can go back and change any answer.</p><p class="small">This is structured self-reflection, not a validated psychological test. It compares your answers with a list of ${J.length} careers using simple rules, so treat the matches as ideas to explore. Requirements vary by place.</p>
+ <div class="row"><button class="go" id="copy">Copy my results</button><button class="quiet" id="back">Change answers</button><button class="quiet" id="again">Start over</button></div><p role="status" id="msg" class="small"></p></section></div>`;
+ on('copy',()=>{const done=()=>document.getElementById('msg').textContent='Copied. You can paste it into a message or a note.',fail=()=>{const t=document.createElement('textarea');t.value=copyText;t.readOnly=true;t.setAttribute('aria-label','Your results');document.getElementById('msg').replaceChildren('Copying was blocked. Select this text instead:',t);t.select()};try{navigator.clipboard.writeText(copyText).then(done,fail)}catch{fail()}});
+ on('back',()=>go(FLOW.length-1));on('again',()=>{st={i:-1,a:{},n:{}};go(-1)})}
+const on=(id,f)=>document.getElementById(id)?.addEventListener('click',f);
+function save(){try{localStorage.setItem('career-pull-1',JSON.stringify(st))}catch{}window.claude?.hot?.snapshot?.(()=>st)}
+function go(i){st.i=i;save();draw();scrollTo(0,0);app.querySelector('h1,h2')?.focus({preventScroll:true})}
+function draw(){const f=FLOW[st.i];
+ if(st.i<0){app.innerHTML=`<section class="start"><div><h1 tabindex="-1">What kind of work pulls you in?</h1><p>Five short rounds on what absorbs you, what drains you and what you'd trade. After each round you'll see what your answers suggest. At the end you'll get a profile, three career matches, and the case against each one.</p><p>Answer for what you actually do, not what you think you should do. Go with your first instinct.</p><div class="row"><button class="go" id="begin">Start round 1</button></div><p class="small" style="margin-top:18px">About 10 minutes. No sign-up. Your answers stay in this browser and aren't sent to anyone. This is for self-reflection and isn't a validated psychological test.</p></div>${flower({R:7,I:10,A:8,S:6,E:9,C:5})}</section>`;on('begin',()=>go(0));return}
+ if(!f)return results();
+ const r=f.sum??f.r,head=`<b>Round ${r+1} of 5: ${ROUNDS[r]}</b><div class="bar"><i style="width:${Math.round((st.i+1)/FLOW.length*100)}%"></i></div>`;
+ if(f.sum!=null){app.innerHTML=`<section class="quiz">${head}<div class="note"><h2 tabindex="-1">${r===2?'How the puzzles work out':'What your answers suggest'}</h2><ul>${notes(r).map(n=>`<li>${n}</li>`).join('')}</ul></div><div class="row"><button class="go" id="next">Start round ${r+2}</button><button class="quiet" id="back">Back</button></div></section>`}
+ else{const v=st.a[f.id],sel=i=>f.multi?(v||[]).includes(i):v===i,stay=f.multi||f.t;
+ app.innerHTML=`<section class="quiz">${head}<h2 tabindex="-1">${f.q}</h2><div class="opts">${f.o.map((o,i)=>`<button data-i="${i}" aria-pressed="${sel(i)}">${o[0]}</button>`).join('')}</div>${f.t?`<label for="words">${f.t}</label><textarea id="words" maxlength="1200"></textarea>`:''}<div class="row">${stay||v!=null?`<button class="go" id="next" ${!f.multi&&v==null?'disabled':''}>${st.i===FLOW.length-1?'See my results':'Next'}</button>`:''}<button class="quiet" id="back">Back</button></div></section>`;
+ const w=document.getElementById('words');if(w){w.value=st.n[f.id]||'';w.addEventListener('input',()=>{st.n[f.id]=w.value;save()})}
+ app.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;
+  if(f.multi){const a=new Set(st.a[f.id]||[]);a.has(i)?a.delete(i):a.add(i);st.a[f.id]=[...a];b.setAttribute('aria-pressed',a.has(i));save()}
+  else{st.a[f.id]=i;if(!stay)return go(st.i+1);app.querySelectorAll('.opts button').forEach(c=>c.setAttribute('aria-pressed',c===b));document.getElementById('next').disabled=false;save()}}))}
+ on('next',()=>go(st.i+1));on('back',()=>go(st.i-1))}
+function start(d){let s=d&&d.a?d:null;if(!s)try{s=JSON.parse(localStorage.getItem('career-pull-1'))}catch{}
+ if(s&&s.a&&s.n&&Number.isInteger(s.i)&&s.i>=-1&&s.i<=FLOW.length)st=s;draw()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script></body></html>

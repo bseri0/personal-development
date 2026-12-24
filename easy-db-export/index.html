@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Easy DB export</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A short Python script that exports a SQL Server query to a CSV file.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffb3a1,#2b1030);--ink:light-dark(#2b1030,#ffe9e2);--card:light-dark(#fff,#3d1c43);--acc:light-dark(#006b60,#6fe0cf);--on:light-dark(#fff,#1d0a21)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:clamp(28px,6vw,72px) max(5vw,16px)}
+h1,h2{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(36px,7vw,56px)}h2{font-size:27px}
+p{margin:0 0 1.2em}
+pre{background:var(--card);border-radius:16px;padding:20px;overflow-x:auto;font-size:14px;line-height:1.5}
+a{color:var(--acc);font-weight:600}p{max-width:66ch}
+</style></head><body><main>
+<p><a href="../">Back to My Content</a></p>
+<h1>Easy DB export</h1>
+<p>A short Python script that runs a query on a Microsoft SQL Server database and saves the result as a CSV file, ready for Power BI or an email attachment.</p>
+<p>It needs the pyodbc package and ODBC Driver 17 for SQL Server. Fill in your own server, database, sign-in and query. <a href="export_to_csv.py" download>Download the script</a></p>
+<pre><code>import csv
+import os
+from os import getenv
+import pyodbc
+import sys
+import time
+
+
+class Logger(object):
+    def __init__(self, filename=&quot;Refresh_log.txt&quot;):
+        self.terminal = sys.stdout
+        self.log = open(filename, &quot;w&quot;, encoding=&quot;utf-8&quot;)
+
+    def write(self, message):
+        self.terminal.write(message)
+        self.log.write(message)
+
+    def flush(self):
+        # This flush method is needed for Python 3 compatibility.
+        # This handles the flush command by doing nothing.
+        pass
+log_file_path = os.path.join(os.getcwd(), &quot;Refresh_log.txt&quot;)
+sys.stdout = Logger(&quot;C:\\\\Users\\user\\Desktop\\Refresh_log.txt&quot;)
+
+
+print(&quot;Imported Modules and running Refresh script..&quot;, time.ctime())
+
+#pyodbc
+SERVER = &#x27;&#x27;
+DATABASE = &#x27;&#x27;
+USERNAME = &#x27;&#x27;
+PASSWORD = &#x27;&#x27;
+
+connectionString = f&#x27;DRIVER={{ODBC Driver 17 for SQL Server}};SERVER={SERVER};DATABASE={DATABASE};UID={USERNAME};PWD={PASSWORD}&#x27;
+
+try:
+    connect = pyodbc.connect(connectionString)
+except pyodbc.Error as e:
+    # Confirm unsuccessful connection and stop program execution.
+    print(&quot;Database connection unsuccessful.&quot;)
+    quit()
+
+# Cursor to execute query.
+cursor = connect.cursor()
+
+sql = &quot;&quot;&quot;
+SELECT  *
+  FROM [DB].[SCHEMA].[table] 
+  where more_business_logic = &#x27;good job&#x27;
+
+  &quot;&quot;&quot;
+
+cursor.execute(sql)
+
+rows = cursor.fetchall()
+columns = [column[0] for column in cursor.description]
+
+csv_file_path = &quot;C:\\\\Users\\user\\Desktop\\export.csv&quot;
+
+with open(csv_file_path, mode=&#x27;w&#x27;, newline=&#x27;&#x27;) as file:
+    writer = csv.writer(file)
+    writer.writerow(columns)
+    writer.writerows(rows)
+
+cursor.close()
+connect.close()
+print(f&quot;Data exported successfully to: {csv_file_path}&quot;)
+
+  
+
+print(&quot;Closed DB connection for sql queries and finished CSV Refresh script..&quot;, time.ctime())
+
+</code></pre>
+</main></body></html>

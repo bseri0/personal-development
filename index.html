@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>My Content</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Things I've made. Open any of them right in your browser.">
+<meta property="og:title" content="My Content">
+<meta property="og:description" content="Things I've made. Open any of them right in your browser.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffb3a1,#2b1030);--ink:light-dark(#2b1030,#ffe9e2);--card:light-dark(#fff,#3d1c43);--acc:light-dark(#006b60,#6fe0cf);--on:light-dark(#fff,#1d0a21)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:clamp(28px,6vw,72px) max(5vw,16px)}
+h1,h2{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(36px,7vw,56px)}h2{font-size:27px}
+p{margin:0 0 1.2em}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;margin-top:32px}
+.list a{display:flex;flex-direction:column;background:var(--card);color:inherit;text-decoration:none;border-radius:20px;overflow:hidden;border:3px solid transparent}
+.list a:hover,.list a:focus-visible{border-color:var(--acc);outline:0}
+.list svg{display:block;width:100%;height:auto}
+.list div{padding:22px;display:flex;flex-direction:column;flex:1}
+.list b{margin-top:auto;align-self:start;background:var(--acc);color:var(--on);border-radius:12px;padding:12px 18px}
+</style></head><body><main>
+<h1>My Content</h1>
+<p>Things I've made. Tap one to open it right in your browser.</p>
+<div class="list">
+<a href="career-quiz/"><svg viewBox="0 0 400 210" aria-hidden="true"><path fill="#ffe3db" d="M0 0h400v210H0z"/><g transform="translate(200 112)"><g id="p"><path fill="#d9482b" d="M0 0C-52-30-34-78 0-78S52-30 0 0Z"/><path transform="rotate(60)" fill="#00857a" d="M0 0C-60-40-40-96 0-96S60-40 0 0Z"/><path transform="rotate(120)" fill="#c2307a" d="M0 0C-52-34-36-84 0-84S52-34 0 0Z"/><path transform="rotate(180)" fill="#e8a200" d="M0 0C-48-30-32-74 0-74S48-30 0 0Z"/><path transform="rotate(240)" fill="#7a3fb0" d="M0 0C-58-38-40-92 0-92S58-38 0 0Z"/><path transform="rotate(300)" fill="#2f6fb5" d="M0 0C-44-28-30-68 0-68S44-28 0 0Z"/><circle r="14" fill="#2b1030"/></g></g></svg>
+<div><h2>Career quiz</h2><p>What kind of work pulls you in? Answer five short rounds, then get a profile and three career ideas, with the case against each one. About 10 minutes.</p><b>Take the quiz</b></div></a>
+<a href="twin-stick/"><svg viewBox="0 0 400 210" aria-hidden="true"><path fill="#1c2733" d="M0 0h400v210H0z"/><circle cx="200" cy="70" r="15" fill="#6fe0cf"/><circle cx="290" cy="42" r="13" fill="#e25a45"/><circle cx="105" cy="48" r="13" fill="#4c8fe0"/><path d="M216 65l52-16" stroke="#ffd98a" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 9"/><g fill="none" stroke="#8fa3b8" stroke-width="4"><circle cx="85" cy="150" r="42"/><circle cx="315" cy="150" r="42"/></g><circle cx="98" cy="140" r="21" fill="#dfe8f0"/><circle cx="328" cy="137" r="21" fill="#e25a45"/></svg>
+<div><h2>Twin-stick controls</h2><p>A small game demo for trying two-thumb touch controls: move with the left stick, then attack, heal or defend with the right. Best on a phone.</p><b>Play the demo</b></div></a>
+<a href="easy-db-export/"><svg viewBox="0 0 400 210" aria-hidden="true"><path fill="#d7efe9" d="M0 0h400v210H0z"/><path fill="#00857a" d="M60 62v86c0 34 100 34 100 0V62z"/><ellipse cx="110" cy="62" rx="50" ry="18" fill="#46b5a8"/><path d="M60 92c0 24 100 24 100 0M60 121c0 24 100 24 100 0" fill="none" stroke="#d7efe9" stroke-width="5"/><path d="M182 105h48m-16-16 16 16-16 16" fill="none" stroke="#2b1030" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path fill="#fff" d="M252 45h96v120h-96z"/><path d="M252 75h96M252 105h96M252 135h96M284 45v120M316 45v120" stroke="#2b1030" stroke-width="3"/><path fill="none" stroke="#2b1030" stroke-width="4" d="M252 45h96v120h-96z"/></svg>
+<div><h2>Easy DB export</h2><p>A short Python script that saves a SQL Server query as a CSV file, ready for Power BI or an email.</p><b>See the script</b></div></a>
+</div></main></body></html>
