@@ -11,6 +11,7 @@
 .ask{padding:16px 0;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}.ask p{margin:0 0 10px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .ask input{font:inherit;padding:10px;border:1.5px solid var(--ink);border-radius:4px;background:var(--white);color:inherit;width:9em}
+.take{grid-column:1/-1;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent);padding-top:20px}.take p{margin:12px 0 0;font-size:15px}#did{font-weight:600}#did:empty{display:none}
 .big{font-size:clamp(44px,6vw,62px);font-weight:700;font-stretch:82%;line-height:1;display:block;margin:4px 0 10px}
 .two{display:grid;grid-template-columns:.8fr 1.2fr;gap:32px}.count{font-weight:600}
 @media(max-width:480px){#cust{font-size:14.5px}#cust th,#cust td{padding-right:7px}}
@@ -26,8 +27,10 @@
 
 <section><h2>2. The check</h2><div class="sheet yellow"><p class="count" id="count" aria-live="polite"></p><div id="fixes"></div><div id="asks"></div></div></section>
 
-<section><h2>3. The answer</h2><div class="sheet pink two"><div><span id="sofar"></span><span class="big" id="owed" aria-live="polite"></span><p id="owedtext"></p><button id="csv">Download the job table</button><p style="margin:10px 0 0;font-size:15px">A CSV file that opens in Excel or Google Sheets.</p></div>
-<div class="scroll"><table id="cust"></table></div></div></section>
+<section><h2>3. The answer</h2><div class="sheet pink two"><div><span id="sofar"></span><span class="big" id="owed" aria-live="polite"></span><p id="owedtext"></p></div>
+<div class="scroll"><table id="cust"></table></div>
+<div class="take"><h3>Take the job table with you</h3><div class="row"><button id="xlsx">Open in Excel</button><button id="sheets">Open in Google Sheets</button><button class="quiet" id="csv">Download CSV</button></div>
+<p><b>Excel:</b> saves a workbook with live totals. Open it from your downloads.<br><b>Google Sheets:</b> copies the table and opens a blank sheet. Click cell A1 and paste (Ctrl+V, or Cmd+V on a Mac).</p><p id="did" role="status"></p></div></div></section>
 
 <section><h2>In a real shop</h2><p>The same steps can sit behind a phone form, a shared mailbox or a folder of scans. The paper can stay for as long as people want it. New entries go through the same checks, and only the unclear ones need a person.</p></section>
-</main><script src="rules.js"></script><script src="app.js"></script></body></html>
+</main><script src="rules.js?v=2"></script><script src="export.js?v=2"></script><script src="app.js?v=2"></script></body></html>

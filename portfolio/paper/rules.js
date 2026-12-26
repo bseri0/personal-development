@@ -1,6 +1,6 @@
 // The checking rules, separate from the page so they can be tested on their own (node test_rules.js).
 const YEAR = 2026;
-const CUSTOMERS = ['Miller Plumbing', 'Oak Street Bakery', 'Reyes Landscaping', 'Hill Dental', 'Dutch Electric'];
+const CUSTOMERS = ['Miller Plumbing', 'Tom Oakley', 'Reyes Landscaping', 'Karen Hill', 'Dave Kowalski'];
 const MONTHS = 'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ');
 
 function parseDate(raw) {

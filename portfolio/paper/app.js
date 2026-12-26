@@ -1,7 +1,7 @@
-const START=[['12/3','Miller Plumbing','Brakes, van 2','$420','pd'],['Dec 3','Oak St Bakery','Oil change','89.50','owes'],['12/4','Millar Plumbing','Tires x4','$ 612','bill'],
-['12-4-26','Reyes Landscaping','Mower belt','75','y'],['12/4','Reyes','Trailer lights','140','N'],['Dec. 5','Hill Dental','Battery','$210','paid'],
-['12/5','Oak Street Bakery','Alternator','38?','no'],['12/5','Dutch Electric','Inspection','$1,065.00','unpaid'],['12/5','Dutch Electric','Inspection','1065','unpaid'],
-['12/8','Miller Plumbng','Wipers','32','Y'],['12/8','Hill Dental','Brake line','$185','?']];
+const START=[['12/3','Miller Plumbing','Brakes, van 2','$420','pd'],['Dec 3','Tom Oakly','Oil change','89.50','owes'],['12/4','Millar Plumbing','Tires x4','$ 612','bill'],
+['12-4-26','Reyes Landscaping','Truck wipers','75','y'],['12/4','Reyes','Trailer lights','140','N'],['Dec. 5','Karen Hill','Battery','$210','paid'],
+['12/5','Tom Oakley','Alternator','38?','no'],['12/5','Dave Kowalski','Rebuilt starter, clutch','$1,065.00','unpaid'],['12/5','Dave Kowalski','Rebuilt starter, clutch','1065','unpaid'],
+['12/8','Miller Plumbng','Wipers','32','Y'],['12/8','Karen Hill','Brake line','$185','?']];
 const HEAD=['Date','Customer','Job','Amount','Paid?'],$=id=>document.getElementById(id),usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),plural=(n,w)=>`${n} ${n===1?w[0]:w[1]}`;
 let rows,answers,out;
@@ -24,11 +24,14 @@ $('log').oninput=e=>{const{r,c}=e.target.dataset;rows[r][c]=e.target.value;Objec
 $('asks').onclick=e=>{const b=e.target.closest('button');if(!b)return;const box=b.closest('.ask'),input=box.querySelector('input');let v=b.dataset.v;
  if(b.dataset.in){v=b.dataset.in==='money'?parseMoney(input.value):b.dataset.in==='date'?parseDate(input.value.replace(/^(\d+)-(\d+)-(\d+)$/,'$2/$3/$1')):input.value.trim();if(v==null||v===''){input.focus();input.setCustomValidity('Please enter a value like the example.');input.reportValidity();input.oninput=()=>input.setCustomValidity('');return}}
  if(v==='true'||v==='false')v=v==='true';const at=[...$('asks').children].indexOf(box);answers[box.dataset.key]=v;run();
- const next=$('asks').children[Math.min(at,$('asks').children.length-1)]?.querySelector('button,input');(next||$('csv')).focus({preventScroll:!!next})};
+ const next=$('asks').children[Math.min(at,$('asks').children.length-1)]?.querySelector('button,input');(next||$('xlsx')).focus({preventScroll:!!next})};
 $('asks').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.target.parentNode.querySelector('[data-in]').click()};
 $('reset').onclick=()=>{rows=START.map(r=>[...r]);answers={};drawLog();run()};
-// A leading = + - or @ would run as a formula in Excel, so those cells get a quote mark in front.
-const cell=v=>{let s=String(v);if(typeof v==='string'&&/^[=+\-@]/.test(s))s="'"+s;return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
-$('csv').onclick=()=>{const t=[['log_line','date','customer','job','amount','paid'],...out.jobs.map(j=>[j.line,j.date,j.customer,j.job,j.amount.toFixed(2),j.paid?'yes':'no'])].map(r=>r.map(cell).join(',')).join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='job-table.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
+function save(data,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)}
+$('csv').onclick=()=>{save(toCSV(out.jobs),'job-table.csv','text/csv');$('did').textContent='Downloaded job-table.csv.'};
+$('xlsx').onclick=()=>{save(toXLSX(out.jobs),'job-table.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');$('did').textContent='Downloaded job-table.xlsx. Open it from your downloads to see it in Excel.'};
+$('sheets').onclick=()=>{let ok=false;const put=e=>{e.preventDefault();e.clipboardData.setData('text/plain',toTSV(out.jobs));ok=true};
+ document.addEventListener('copy',put);document.execCommand('copy');document.removeEventListener('copy',put);
+ if(!ok){$('did').textContent="Your browser didn't allow copying. Download the CSV, then use File > Import in Google Sheets.";return}
+ $('did').textContent='The table is copied. In the new sheet, click cell A1 and paste.';window.open('https://docs.google.com/spreadsheets/create','_blank','noopener')};
 $('reset').click();
