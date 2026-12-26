@@ -1,0 +1,28 @@
+/* Three-part form: white copy = raw, yellow copy = checked, pink copy = finished. */
+:root{color-scheme:light dark;
+--desk:light-dark(#e9edf2,#10151d);--white:light-dark(#fff,#1b222d);--yellow:light-dark(#fff0a8,#3d3713);--pink:light-dark(#ffd3dc,#43222c);
+--ink:light-dark(#17233a,#e8edf5);--soft:light-dark(#4d5a70,#a9b4c6);--rule:light-dark(#c9d1dc,#364152);--pen:light-dark(#1f45b5,#9ab4ff);--onpen:light-dark(#fff,#10151d);
+--line:light-dark(#257de0,#338ced);--line2:light-dark(#f47230,#e76624);--bad:light-dark(#b3261e,#ff9d94);--ok:light-dark(#006c10,#53c556)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif}
+main,header.top{max-width:1080px;margin:auto;padding-inline:max(4vw,16px)}
+header.top{padding-block:20px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+main{padding-bottom:72px}
+h1,h2,h3{line-height:1.12;margin:0 0 .5em;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,58px);font-stretch:88%;letter-spacing:-.015em;max-width:17ch}
+h2{font-size:clamp(24px,3.4vw,32px);font-stretch:92%}h3{font-size:19px}
+p{margin:0 0 1em;max-width:66ch}.lede{font-size:20px;color:var(--soft)}
+a{color:var(--pen);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+section{margin-top:56px}
+.sheet{background:var(--white);border:1px solid var(--rule);border-radius:4px;padding:clamp(16px,3vw,28px)}
+.note{background:var(--yellow);padding:12px 16px;border-radius:4px;max-width:none}
+button,.btn{font:600 16px/1.2 Archivo,system-ui,sans-serif;background:var(--pen);color:var(--onpen);border:0;border-radius:4px;padding:12px 18px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-block}
+.quiet,.btn.quiet{background:transparent;color:var(--pen);box-shadow:inset 0 0 0 1.5px var(--pen)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+footer{margin-top:64px;color:var(--soft);font-size:15px}
+@media(prefers-reduced-motion:no-preference){button,.btn{transition:filter .15s}button:hover,.btn:hover{filter:brightness(1.12)}}

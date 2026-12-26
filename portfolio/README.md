@@ -1,0 +1,25 @@
+# Data and automation projects
+
+Live: https://bseri0.github.io/personal-development/portfolio/
+
+| Folder | What it is |
+|---|---|
+| `paper/` | Paper job log to database. The rules are in `rules.js`; test them with `node test_rules.js`. |
+| `fleet/` | Fleet analytics dashboard. It reads `data.js`, which the pipeline writes. |
+| `fleet/pipeline/` | Raw CSV files to SQLite to dashboard. Python 3.9 or later, nothing to install. |
+
+## Run the fleet pipeline
+
+```
+cd fleet/pipeline
+python make_sample.py ~/fleet-data/raw
+python pipeline.py ~/fleet-data/raw ~/fleet-data/fleet.db ../data.js
+python -m unittest
+```
+
+To use real logs, point `pipeline.py` at a folder of CSV files with these columns: `vehicle_id, timestamp, rpm,
+speed_kmh, coolant_c, stft_pct, ltft_pct, maf_gs, module_v`. If a logger uses other names, add them to `ALIASES`.
+
+**Keep real data out of this repo.** It is public. Write real output somewhere else, not to `../data.js`.
+
+The sample fleet is simulated. The pipeline flags change against each vehicle's own baseline. It does not predict failures.

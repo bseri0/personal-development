@@ -5,6 +5,7 @@ Dedicated space for personal development efforts, learning projects, and skill-b
 
 | Folder | What it is |
 |---|---|
+| `portfolio/` | Data and automation projects: a paper-log demo and a fleet analytics pipeline with a dashboard |
 | `career-quiz/` | A 10-minute career self-assessment |
 | `twin-stick/` | Two-thumb touch controls demo made in Godot. The Godot project is in `source/`; the original repo is [twin-stick-poc](https://github.com/bseri0/twin-stick-poc). |
 | `easy-db-export/` | A Python script that exports a SQL Server query to CSV |

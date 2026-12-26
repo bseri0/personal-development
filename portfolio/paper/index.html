@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&family=Caveat:wght@600&display=swap"><title>Paper job log to database</title>
+<meta name="description" content="Turn a messy paper job log into clean tables and an answer to who still owes money.">
+<link rel="stylesheet" href="../site.css">
+<style>
+#log input{font:600 23px/1.2 Caveat,cursive;color:var(--pen);background:transparent;border:0;border-radius:3px;width:100%;padding:5px 4px;min-width:84px}
+#log input:hover{background:var(--desk)}#log td{padding:0 6px 0 0}#log td:nth-child(2) input,#log td:nth-child(3) input{min-width:195px}
+#log{background:var(--white)}
+.yellow{background:var(--yellow)}.pink{background:var(--pink)}.yellow,.pink{border-color:transparent}
+.yellow th,.pink th,.yellow td,.pink td{border-color:color-mix(in srgb,var(--ink) 22%,transparent)}.yellow th,.pink th{color:inherit}
+.ask{padding:16px 0;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}.ask p{margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ask input{font:inherit;padding:10px;border:1.5px solid var(--ink);border-radius:4px;background:var(--white);color:inherit;width:9em}
+.big{font-size:clamp(44px,6vw,62px);font-weight:700;font-stretch:82%;line-height:1;display:block;margin:4px 0 10px}
+.two{display:grid;grid-template-columns:.8fr 1.2fr;gap:32px}.count{font-weight:600}
+@media(max-width:480px){#cust{font-size:14.5px}#cust th,#cust td{padding-right:7px}}
+@media(max-width:780px){.two{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><a href="../">All projects</a><a href="https://github.com/bseri0/personal-development/tree/master/portfolio/paper">See the code</a></header>
+<main><h1>Who still owes us money?</h1>
+<p class="lede">This repair shop can't tell from its paper log. Follow one week of entries through to an answer.</p>
+<p class="note"><b>Made-up shop, working logic.</b> The checks run live in your browser and nothing is sent anywhere. The entries are typed in already. Reading them from a scan or photo would be a separate first step.</p>
+
+<section><h2>1. The paper log</h2><p>Change any entry and the steps below update.</p>
+<div class="sheet scroll"><table id="log"></table></div><p style="margin-top:14px"><button class="quiet" id="reset">Put the original entries back</button></p></section>
+
+<section><h2>2. The check</h2><div class="sheet yellow"><p class="count" id="count" aria-live="polite"></p><div id="fixes"></div><div id="asks"></div></div></section>
+
+<section><h2>3. The answer</h2><div class="sheet pink two"><div><span id="sofar"></span><span class="big" id="owed" aria-live="polite"></span><p id="owedtext"></p><button id="csv">Download the job table</button><p style="margin:10px 0 0;font-size:15px">A CSV file that opens in Excel or Google Sheets.</p></div>
+<div class="scroll"><table id="cust"></table></div></div></section>
+
+<section><h2>In a real shop</h2><p>The same steps can sit behind a phone form, a shared mailbox or a folder of scans. The paper can stay for as long as people want it. New entries go through the same checks, and only the unclear ones need a person.</p></section>
+</main><script src="rules.js"></script><script src="app.js"></script></body></html>
