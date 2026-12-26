@@ -7,6 +7,9 @@ Live: https://bseri0.github.io/personal-development/portfolio/
 | `paper/` | Paper job log to database. The rules are in `rules.js`; test them with `node test_rules.js`. |
 | `fleet/` | Fleet analytics dashboard. It reads `data.js`, which the pipeline writes. |
 | `fleet/pipeline/` | Raw CSV files to SQLite to dashboard. Python 3.9 or later, nothing to install. |
+| `paper/sheet-maker/` | Google Apps Script that turns the demo's table into a view-only Google Sheet. Test it with `node paper/test_sheet_maker.js`. |
+
+To switch it on, deploy `Code.gs` with its `appsscript.json` as a web app, run `setup` once, then put the web app address in `paper/config.js`.
 
 ## Run the fleet pipeline
 

@@ -30,7 +30,16 @@ $('reset').onclick=()=>{rows=START.map(r=>[...r]);answers={};drawLog();run()};
 function save(data,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)}
 $('csv').onclick=()=>{save(toCSV(out.jobs),'job-table.csv','text/csv');$('did').textContent='Downloaded job-table.csv.'};
 $('xlsx').onclick=()=>{save(toXLSX(out.jobs),'job-table.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');$('did').textContent='Downloaded job-table.xlsx. Open it from your downloads to see it in Excel.'};
-$('sheets').onclick=()=>{let ok=false;const put=e=>{e.preventDefault();e.clipboardData.setData('text/plain',toTSV(out.jobs));ok=true};
+if(SHEET_MAKER_URL)$('sheetnote').textContent='opens a view-only sheet filled with your table. Anyone with its link can see it, and it is deleted after about a day.';
+async function makeSheet(){const b=$('sheets'),tab=window.open('','_blank');b.disabled=true;$('did').textContent='Making your Google Sheet. This takes a few seconds.';
+ if(tab)tab.document.body.textContent='Making your Google Sheet...';
+ try{const r=await fetch(SHEET_MAKER_URL,{method:'POST',body:JSON.stringify({jobs:out.jobs}),signal:AbortSignal.timeout(30000)}),{url}=await r.json();
+  if(!/^https:\/\/docs\.google\.com\/spreadsheets\//.test(url))throw 0;
+  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='Open it here';
+  $('did').replaceChildren('Your Google Sheet is ready. ',a);if(tab){tab.opener=null;tab.location.replace(url)}
+ }catch{tab?.close();$('did').textContent="The sheet couldn't be made right now. The Excel and CSV buttons still work."}
+ b.disabled=false}
+$('sheets').onclick=()=>{if(!out.jobs.length)return;if(SHEET_MAKER_URL)return makeSheet();let ok=false;const put=e=>{e.preventDefault();e.clipboardData.setData('text/plain',toTSV(out.jobs));ok=true};
  document.addEventListener('copy',put);document.execCommand('copy');document.removeEventListener('copy',put);
  if(!ok){$('did').textContent="Your browser didn't allow copying. Download the CSV, then use File > Import in Google Sheets.";return}
  $('did').textContent='The table is copied. In the new sheet, click cell A1 and paste.';window.open('https://docs.google.com/spreadsheets/create','_blank','noopener')};
