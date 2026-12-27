@@ -6,6 +6,7 @@ Live: https://bseri0.github.io/personal-development/portfolio/
 |---|---|
 | `paper/` | Paper job log to database. The rules are in `rules.js`; test them with `node test_rules.js`. |
 | `fleet/` | Fleet analytics dashboard. It reads `data.js`, which the pipeline writes. |
+| `routes/` | GPS route map. It reads `data.js`, which `routes/pipeline/analyze.py` writes using GeoPandas. Leaflet is included under its BSD licence. |
 | `fleet/pipeline/` | Raw CSV files to SQLite to dashboard. Python 3.9 or later, nothing to install. |
 | `paper/sheet-maker/` | Google Apps Script that turns the demo's table into a view-only Google Sheet. Test it with `node paper/test_sheet_maker.js`. |
 
@@ -26,3 +27,17 @@ speed_kmh, coolant_c, stft_pct, ltft_pct, maf_gs, module_v`. If a logger uses ot
 **Keep real data out of this repo.** It is public. Write real output somewhere else, not to `../data.js`.
 
 The sample fleet is simulated. The pipeline flags change against each vehicle's own baseline. It does not predict failures.
+
+## Run the GPS route analysis
+
+```
+cd routes/pipeline
+pip install geopandas networkx scipy
+python make_sample.py streets.geojson ~/gps-data
+python analyze.py streets.geojson ~/gps-data/pings.csv ~/gps-data/customers.csv ../data.js
+python -m unittest
+```
+
+`streets.geojson` is from an older OpenStreetMap extract of Harrisburg, Pennsylvania, (c) OpenStreetMap contributors, under the
+[Open Database License](https://www.openstreetmap.org/copyright). To use another area, download an extract and run `get_streets.py`.
+Real GPS tracks show where people live and work. Keep them out of this public repo.
