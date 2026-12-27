@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&display=swap">
+<title>Job form to weekly report demo</title>
+<meta name="description" content="A short phone form that fills a job list and writes the weekly summary.">
+<link rel="stylesheet" href="../site.css?v=2">
+<style>
+.pair{display:grid;grid-template-columns:380px 1fr;gap:32px;align-items:start}
+.phone{background:var(--white);border:10px solid var(--ink);border-radius:34px;padding:24px 20px}
+.phone .err{color:var(--bad);font-weight:600;font-size:15px}.phone .err:empty{display:none}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin:0 0 14px}.yn legend{font-weight:600;font-size:15px;margin-bottom:5px}.yn label{display:flex;gap:9px;align-items:center;border:1.5px solid var(--soft);border-radius:4px;padding:10px 12px;min-height:46px}.yn .err{grid-column:1/-1}
+.yn input{width:20px;height:20px;accent-color:var(--pen)}#send{width:100%}
+.mail{white-space:pre-line;max-width:62ch}.mailhead{border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent);padding-bottom:12px;margin-bottom:16px}
+#log tr.new td{background:color-mix(in srgb,var(--line) 12%,transparent)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.stats p{margin:0;font-size:15px}
+@media(max-width:860px){.pair{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header class="top"><a href="../">All projects</a><a href="https://github.com/bseri0/personal-development/tree/master/portfolio/report">See the code</a></header>
+<main><h1>Friday's report writes itself.</h1>
+<p class="lede">The crew fills in a short form after each job. The office gets a live list and a weekly summary, with nobody retyping notes.</p>
+<p class="note"><b>Made-up crew, working form.</b> What you enter stays in this page and disappears when you close it.</p>
+<section class="pair"><div><h2>1. After each job</h2><form class="phone" id="form" novalidate></form></div>
+<div><h2>2. The list fills in</h2><div class="sheet yellow scroll"><table id="log"></table></div></div></section>
+<section><h2>3. The weekly summary</h2><div class="sheet pink"><div class="stats" id="stats"></div></div>
+<div class="sheet" style="margin-top:20px"><div class="mailhead"><b>To:</b> the owner<br><b>Subject:</b> <span id="subject"></span></div><div class="mail" id="mail" aria-live="polite"></div>
+<p class="row" style="margin:22px 0 0"><button id="copy">Copy this summary</button><button class="quiet" id="csv">Download the job list (CSV)</button><span id="did" role="status"></span></p></div></section>
+<section><h2>In a real business</h2><p>The form can be a web page saved to each phone's home screen. Entries go to a shared spreadsheet or database, and the summary is emailed on a schedule. For a small crew this can run on tools the business already pays for, such as Google Workspace or Microsoft 365.</p></section>
+</main><script src="../common.js"></script><script src="rules.js"></script><script src="app.js"></script></body></html>
