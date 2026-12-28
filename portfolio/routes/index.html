@@ -36,6 +36,6 @@
 <div class="play" id="play"><button id="go">Play the day</button><input type="range" id="time" aria-label="Time of day"><output id="clock"></output></div></section>
 <section><h2>The week, van by van</h2><div class="sheet scroll"><table id="week"></table></div></section>
 <section class="two"><div><h2>How it works</h2><p>Each van reports its position every 15 seconds. A Python program using GeoPandas finds the stops, matches them to the customer list, and measures distance along the street network, including one-way streets.</p><p>It then works out which order of that day's stops takes the fewest miles, out of every order possible.</p></div>
-<div><h2>Built around your day</h2><p>Your rules go in first: appointment times, priority customers, who can do which job and traffic. Then it finds the shortest day that still keeps every promise.</p><p id="quality"></p></div></section>
+<div><h2>Built around your day</h2><p>Every business has promises to keep. Appointment times, priority customers and who can do which job can all be built in, so the shorter route still fits the way you work.</p><p id="quality"></p></div></section>
 <footer>Demo with sample data. Street data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Map drawn with Leaflet.</footer>
 </main><script src="leaflet/leaflet.js"></script><script src="data.js"></script><script src="app.js"></script></body></html>
