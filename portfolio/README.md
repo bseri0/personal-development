@@ -21,17 +21,17 @@ To switch it on, deploy `Code.gs` with its `appsscript.json` as a web app, run `
 
 ```
 cd fleet/pipeline
-python make_sample.py ~/fleet-data/raw
-python pipeline.py ~/fleet-data/raw ~/fleet-data/fleet.db ../data.js
+python make_sample.py ~/fleet-data/raw ~/fleet-data/units.csv
+python pipeline.py ~/fleet-data/raw ~/fleet-data/units.csv ~/fleet-data/fleet.db ../data.js
 python -m unittest
 ```
 
 To use real logs, point `pipeline.py` at a folder of CSV files with these columns: `vehicle_id, timestamp, rpm,
-speed_kmh, coolant_c, stft_pct, ltft_pct, maf_gs, module_v`. If a logger uses other names, add them to `ALIASES`.
+speed_kmh, coolant_c, stft_pct, ltft_pct, maf_gs, module_v, codes`. `units.csv` holds each `vehicle_id` and its `last_service` date. If a logger uses other names, add them to `ALIASES`.
 
 **Keep real data out of this repo.** It is public. Write real output somewhere else, not to `../data.js`.
 
-The sample fleet is simulated. The pipeline flags change against each vehicle's own baseline. It does not predict failures.
+The sample fleet is simulated. The pipeline measures idling and engine hours, and lists vehicles that drift from their own baseline or keep reporting the same trouble code. It does not predict failures.
 
 ## Run the GPS route analysis
 

@@ -1,39 +1,38 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&family=Caveat:wght@600&display=swap"><title>Fleet analytics demo</title>
-<meta name="description" content="A simulated six-van fleet: which vehicles changed, and which burn fuel while parked.">
-<link rel="stylesheet" href="../site.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&display=swap">
+<title>Fleet analytics demo</title>
+<meta name="description" content="What idling costs a 24-vehicle fleet, and which vehicles have problems worth checking before they strand someone.">
+<link rel="stylesheet" href="../site.css?v=2">
 <style>
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:28px 0}
-.kpis div{background:var(--white);padding:18px 20px}.kpis b{display:block;font-size:34px;line-height:1.1;font-stretch:88%}.kpis span{color:var(--soft);font-size:15px}
-.vans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 20px}
-.vans button{background:var(--white);color:var(--ink);text-align:left;box-shadow:inset 0 0 0 1px var(--rule);font-weight:400;padding:14px 16px;line-height:1.4}
-.vans button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--pen)}
-.vans button b{display:block;font-size:18px}.chg{color:var(--bad);font-weight:600}.fine{color:var(--ok);font-weight:600}
-.charts{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px}
-.charts h3{margin:0}.charts p{margin:0 0 6px;font-size:15px;color:var(--soft)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin:28px 0 0}.kpis div{background:var(--white);padding:18px 20px}.kpis b{display:block;font-size:34px;line-height:1.1;font-stretch:88%}.kpis span{color:var(--soft);font-size:15px}
+.save{display:grid;grid-template-columns:1fr 1fr;gap:28px 36px;align-items:center}.save p{margin:0 0 12px}
+.set{display:grid;gap:18px}.set label{font-weight:600;display:grid;gap:6px}.set input[type=number]{font:inherit;width:7em;padding:10px;border:1.5px solid var(--ink);border-radius:4px;background:var(--white);color:inherit;min-height:44px}.set input[type=range]{width:100%;height:44px;accent-color:var(--pen)}
+.issue{display:grid;grid-template-columns:150px 1fr auto;gap:8px 24px;padding:20px 0;border-top:1px solid var(--rule);align-items:start}.issue:first-child{border:0;padding-top:0}.issue:last-child{padding-bottom:0}.issue h3{margin:0 0 4px}.issue p{margin:0 0 6px}.issue .unit{font-weight:700;display:grid;gap:6px;justify-items:start}
+.units{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:0 0 20px}
+.units button{background:var(--white);color:var(--ink);text-align:left;box-shadow:inset 0 0 0 1px var(--rule);padding:10px 12px;font-size:15px;line-height:1.35}.units button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--pen)}.units small{display:block;font-size:14px;font-weight:500;color:var(--soft)}.units .chg{color:var(--bad);font-weight:600}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px}.charts h3{margin:0}.charts p{margin:0 0 6px;font-size:15px;color:var(--soft)}
 svg.ch{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}.ch text{font:13px Archivo,system-ui,sans-serif;fill:var(--soft)}.ch .val{fill:var(--ink);font-weight:600}
 #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--desk);padding:6px 10px;border-radius:4px;font-size:14px;z-index:9;display:none}
-label{font-weight:600}input{font:inherit;width:6em;padding:8px;border:1.5px solid var(--soft);border-radius:4px;background:var(--white);color:inherit}
-.key{display:flex;gap:20px;font-size:15px;flex-wrap:wrap}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-td:first-child{white-space:nowrap}#real text{font-size:12px}
-@media(max-width:480px){.ch text{font-size:17px}#real text{font-size:14.5px}}
-@media(max-width:780px){.charts,.two{grid-template-columns:1fr}.vans{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr}.kpis div{padding:12px 16px}}
+#fleetbox{max-height:520px;overflow:auto}#fleet thead th{position:sticky;top:0;background:var(--white)}#fleet td{white-space:nowrap}
+@media(max-width:480px){.ch text{font-size:17px}}
+@media(max-width:780px){.charts,.save{grid-template-columns:1fr}.units{grid-template-columns:repeat(3,1fr)}.kpis{grid-template-columns:1fr 1fr}.issue{grid-template-columns:1fr}}
 </style></head><body>
 <header class="top"><a href="../">All projects</a><a href="https://github.com/bseri0/personal-development/tree/master/portfolio/fleet/pipeline">See the code</a></header>
 <main><h1 id="head"></h1>
-<p class="lede">Each van is compared with its own normal, not with a generic limit. The page shows what changed and when, so someone can decide whether to check it.</p>
-<p class="note"><b>Simulated data.</b> This fleet is made up, with two faults and one idling habit planted to test the system. It flags change. It does not predict breakdowns.</p>
+<p class="lede" id="lede"></p>
+<p class="note"><b>Simulated data.</b> This 24-vehicle fleet is made up, with five faults planted to test the system. The idle fuel rates are set to match published figures for work trucks.</p>
 <div class="kpis" id="kpis"></div>
-<section style="margin-top:36px"><h2>Pick a van</h2><div class="vans" id="vans"></div>
+<section><h2>What idling costs</h2><div class="sheet pink save"><div><span>Fuel burned while parked, at this rate</span><span class="big" id="year"></span><p id="yeartext"></p></div>
+<div class="set"><label>Fuel price per gallon ($)<input id="price" type="number" min="0" step="0.05" value="3.25" inputmode="decimal"></label><label><span>Cut idling by <span id="cutn"></span></span><input id="cut" type="range" min="5" max="60" step="5" value="30"></label><p aria-live="polite" id="saved" style="font-weight:600"></p></div></div>
+<p class="small" style="margin-top:14px">Some idling is needed, such as running lifts, lights or heat, so nobody saves all of it. Fuel is measured from engine airflow. For comparison, the <a href="https://www.energy.gov/node/1017831">US Department of Energy</a> lists about 0.84 gallons an hour for a medium-duty gasoline truck at idle.</p></section>
+<section><h2>Still running, but don't ignore these</h2><p>None of these stops a vehicle today, so they're easy to miss. Each one is cheaper to deal with early.</p><div class="sheet" id="issues"></div><p class="small" id="oneoff" style="margin-top:14px"></p></section>
+<section><h2>Look at one vehicle</h2><div class="units" id="units"></div>
 <div class="sheet"><h2 id="vname" aria-live="polite"></h2><p id="vtext"></p><div class="charts" id="charts"></div>
-<details style="margin-top:20px"><summary>See the numbers for this van</summary><div class="scroll"><table id="vtable"></table></div></details></div></section>
-<section><h2>Fuel burned while parked</h2><div class="sheet"><p><label for="price">Fuel price per gallon: $</label> <input id="price" type="number" min="0" step="0.05" value="3.25" inputmode="decimal"></p>
-<div class="scroll"><table id="idle"></table></div><p style="margin:14px 0 0;font-size:15px;color:var(--soft)">Worked out from measured airflow while the van was stopped with the engine on, at 14.7 parts air to 1 part gasoline. The price is an example. Type your own.</p></div></section>
-<section><h2>What happened to the raw data</h2><div class="sheet two"><div><p id="qtext"></p><p>A bad reading can look like a fault, so it's set aside before anything is calculated. Each one keeps its file name, line number and reason.</p></div><div class="scroll"><table id="rej"></table></div></div></section>
-<section><h2>Two real cars</h2><div class="sheet two"><div><p>These figures are real. They come from logs I recorded on a 2019 Hyundai Elantra and a 2014 Mazda 5.</p><p>Fuel trim is how much fuel the engine computer adds or removes to keep the mixture right. From 1,500 to 2,200 rpm the Mazda added 1.7% and the Elantra removed 1.8%. Both are within the usual range of about 10% either way.</p><p>That gap is why each vehicle needs its own baseline. Two healthy cars don't share one "normal."</p></div>
-<div><h3>Average fuel trim by engine speed</h3><div class="key"><span><i style="background:var(--line)"></i>Elantra</span><span><i style="background:var(--line2)"></i>Mazda 5</span></div><svg class="ch" id="real" viewBox="0 0 440 250" role="img" aria-label="Fuel trim for two cars. Under 900 rpm: Elantra +6.0%, Mazda +6.1%. 900 to 1500: +2.5%, +3.1%. 1500 to 2200: -1.8%, +1.7%. 2200 to 3000: -1.2%, -0.7%."></svg></div></div></section>
-<section><h2>How it runs</h2><p>A Python program loads the log files into a SQLite database, checks each row, summarizes each trip, then compares recent trips with that vehicle's first ten. It needs no paid software and runs on an ordinary office PC.</p>
-<p>This public page holds only the finished summary. A real client's data would stay in a private database behind a sign-in.</p></section>
-</main><div id="tip" role="status"></div>
-<script src="data.js"></script><script src="app.js"></script></body></html>
+<details style="margin-top:20px"><summary>See the last 15 days as numbers</summary><div class="scroll"><table id="vtable"></table></div></details></div></section>
+<section><h2>Run time and service</h2><p id="servicetext"></p><div class="sheet" id="fleetbox"><table id="fleet"></table></div></section>
+<section class="split"><div><h2>What gets logged</h2><p>A small reader in the diagnostic port records engine hours, idling, battery and charging voltage, engine temperature and any trouble codes. It also records detail for a mechanic, such as fuel trim, the engine's own fuel mixture correction.</p><p>A code has to come back on at least three of the last ten working days before it's listed. For battery, charging and temperature, each vehicle is compared with its own first two weeks.</p></div>
+<div><h2>What it can't do</h2><p>It doesn't predict breakdowns or replace a mechanic. It shows which vehicle to check first, and why. Some problems, like a worn brake or a snapped belt, give no warning in this data.</p><p>Cold weather also lowers battery voltage, so a real setup would adjust for temperature.</p></div></section>
+<section><h2>Behind the numbers</h2><div class="sheet split"><div><p id="qtext"></p><p>A bad reading can look like a fault, so it's set aside before anything is calculated. Each one keeps its file name, line number and reason.</p><p>This public page holds only a summary of made-up data. A real client's data would stay in a private database behind a sign-in.</p></div><div class="scroll"><table id="rej"></table></div></div></section>
+<div id="tip" role="status"></div>
+</main><script src="../common.js"></script><script src="data.js?v=2"></script><script src="app.js?v=2"></script></body></html>
