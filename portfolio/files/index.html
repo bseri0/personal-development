@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..700&display=swap">
 <title>File organizer demo</title>
 <meta name="description" content="A messy shared folder sorted into clear names and folders, with a preview before anything moves.">
-<link rel="stylesheet" href="../site.css?v=2">
+<link rel="stylesheet" href="../site.css?v=3">
 <style>
 #before li,#after li{overflow-wrap:anywhere}#before{list-style:none;margin:0;padding:0;columns:2;gap:28px;font-size:16px}#before li{padding:4px 0;break-inside:avoid}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:0 0 20px}.stats p{margin:0;font-size:15px}
@@ -15,11 +15,13 @@ pre{overflow-x:auto;font-size:14px;margin:0}
 @media(max-width:780px){#before{columns:1}.stats{grid-template-columns:1fr 1fr}.ask{grid-template-columns:1fr}}
 </style></head><body>
 <header class="top"><a href="../">All projects</a><a href="https://github.com/bseri0/personal-development/tree/master/portfolio/files">See the code</a></header>
-<main><h1>Which contract is the final one?</h1>
-<p class="lede">A shared folder collects copies, versions and files called "scan0007." This sorts them into one folder per customer with clear names, and shows the plan before anything moves.</p>
+<div class="banner"><div><div><h1>File organizer</h1>
+<p class="slogan">One clear place for every document.</p>
+<p class="lede">A shared folder collects copies, versions and files called "scan0007." This sorts them into one folder per customer with clear names, and shows the plan before anything moves.</p></div><img src="../art/files.svg" width="360" height="220" alt=""></div></div>
+<main>
 <section><h2>1. The folder today</h2><div class="sheet"><ul id="before"></ul></div></section>
-<section><h2>2. What needs a decision</h2><div class="sheet yellow"><div class="stats" id="stats"></div><div id="asks" aria-live="polite"></div></div></section>
-<section><h2>3. The new folder</h2><div class="sheet pink"><p>Open a customer to see each new name and the old one under it.</p><div id="after"></div><p style="margin:18px 0 0"><button id="csv">Download the plan (CSV)</button></p></div></section>
+<section><h2>2. What needs a decision</h2><div class="sheet step2"><div class="stats" id="stats"></div><div id="asks" aria-live="polite"></div></div></section>
+<section><h2>3. The new folder</h2><div class="sheet step3"><p>Open a customer to see each new name and the old one under it.</p><div id="after"></div><p style="margin:18px 0 0"><button id="csv">Download the plan (CSV)</button></p></div></section>
 <section class="split"><div><h2>How it decides</h2><p>It reads the customer, document type, date and number from each name. If the name has no date, it uses the day the file was last changed.</p><p>Files with identical contents are set aside as duplicates. When there are several versions, the most recently changed one is kept in front and the rest go in "Older versions." Nothing is deleted.</p></div>
 <div><h2>On real files</h2><p>The same rules run as a small command-line tool. It shows the plan first, then copies files to a new folder and leaves the originals alone.</p><div class="sheet"><pre>node organize.js "Shared" "Organized" \
   --customers customers.txt</pre></div></div></section>

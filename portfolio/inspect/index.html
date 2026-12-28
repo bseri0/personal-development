@@ -1,25 +1,27 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..700&display=swap">
 <title>Inspection map demo</title>
 <meta name="description" content="Hydrants, signs and poles on a map, ranked by what needs fixing first.">
-<link rel="stylesheet" href="../routes/leaflet/leaflet.css"><link rel="stylesheet" href="../site.css?v=2">
+<link rel="stylesheet" href="../routes/leaflet/leaflet.css"><link rel="stylesheet" href="../site.css?v=3">
 <style>
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.pick button{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule);font-weight:500;padding:12px 14px}.pick button[aria-pressed=true]{background:var(--pen);color:var(--onpen);box-shadow:none}
 .board{display:grid;grid-template-columns:minmax(0,1fr) 340px;background:var(--white);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
 #map{height:620px;background:var(--desk);font:inherit;z-index:0}.side{padding:18px 20px;max-height:620px;overflow:auto}.side h2{font-size:22px;margin:0 0 8px}
 #top{list-style:none;margin:0;padding:0}#top button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:34px 1fr;gap:10px;width:100%;padding:10px 0;border-top:1px solid var(--rule);line-height:1.35}#top button:focus-visible{outline:3px solid var(--pen)}
-.pin{display:grid;place-items:center;width:28px;height:28px;font:700 13px/1 Archivo,system-ui,sans-serif;border:2px solid var(--white);color:#0b0b0b;border-radius:50%}
+.pin{display:grid;place-items:center;width:28px;height:28px;font:700 13px/1 "Public Sans",system-ui,sans-serif;border:2px solid var(--white);color:#0b0b0b;border-radius:50%}
 .Good{background:#0ca30c}.Fair{background:#fab219}.Poor{background:#ec835a;border-radius:4px}.Failed{background:#d03b3b;color:#fff;border-radius:4px}.leaflet-marker-icon .Good,.leaflet-marker-icon .Fair{width:22px;height:22px;font-size:11px;margin:3px}.on .pin{outline:4px solid var(--pen)}
 .key{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;margin:12px 0 0;align-items:center}.key span{display:flex;gap:7px;align-items:center}.key .pin{width:22px;height:22px;font-size:11px}
 #shot img{width:100%;max-height:220px;object-fit:cover;border-radius:4px;margin-bottom:12px}
 .leaflet-container .leaflet-control-attribution{background:var(--white);color:var(--soft);font-size:12px}.leaflet-control-attribution a{color:var(--pen)}.leaflet-bar a,.leaflet-bar a:hover{background:var(--white);color:var(--ink);border-color:var(--rule)}
-.leaflet-tooltip{background:var(--ink);color:var(--desk);border:0;font:14px Archivo,system-ui,sans-serif}.leaflet-tooltip:before{display:none}
+.leaflet-tooltip{background:var(--ink);color:var(--desk);border:0;font:14px "Public Sans",system-ui,sans-serif}.leaflet-tooltip:before{display:none}
 @media(max-width:860px){.board{grid-template-columns:1fr}#map{height:440px}.side{max-height:none}}
 </style></head><body>
 <header class="top"><a href="../">All projects</a><a href="https://github.com/bseri0/personal-development/tree/master/portfolio/inspect">See the code</a></header>
-<main><h1>Which ones need fixing first?</h1>
-<p class="lede" id="lede"></p>
+<div class="banner"><div><div><h1>Inspection map</h1>
+<p class="slogan">Know what to fix first.</p>
+<p class="lede" id="lede"></p></div><img src="../art/inspect.svg" width="360" height="220" alt=""></div></div>
+<main>
 <section style="margin-top:36px"><div class="pick" id="kinds" role="group" aria-label="Show"></div>
 <div class="board"><div id="map" role="region" aria-label="Map of assets by condition"></div><div class="side" id="side" aria-live="polite"></div></div>
 <div class="key" id="key"></div></section>

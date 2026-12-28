@@ -1,41 +1,32 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&family=Caveat:wght@600&display=swap"><title>Bryan Serino: data and automation projects</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..700&display=swap"><title>Bryan Serino: data and automation projects</title>
 <meta name="description" content="Working demos for small businesses: voice requests, paper logs, messy files, job reports, GPS routes and more.">
 <meta property="og:title" content="Bryan Serino: data and automation projects">
 <meta property="og:description" content="Working demos you can try in your browser.">
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="site.css?v=3">
 <style>
-.hero{padding-top:28px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-.form{position:relative;height:340px;max-width:430px;width:100%;margin:auto}
-.form div{position:absolute;width:82%;height:270px;padding:18px;border:1px solid var(--rule);border-radius:4px;box-shadow:0 2px 6px #0002}
-.form b{display:block;border-bottom:1px solid currentColor;padding-bottom:6px;margin-bottom:8px}
-.form .p{background:var(--pink);right:0;bottom:0}.form .y{background:var(--yellow);left:9%;top:35px}.form .w{background:var(--white);left:0;top:0}
-.form .w span{font:600 25px/1.3 Caveat,cursive;color:var(--pen);display:block}
-.form .y b,.form .p b{position:absolute;bottom:10px;right:16px;border:0;margin:0;padding:0;font-size:15px}
-.work{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.work article{display:flex;flex-direction:column;align-items:flex-start}.work p{margin:0 0 12px}.work .btn{margin-top:auto}
+.work{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.work article{display:flex;flex-direction:column;align-items:flex-start}.art{display:block;width:calc(100% + 2*var(--pad));margin:calc(-1*var(--pad)) calc(-1*var(--pad)) 20px;height:150px;object-fit:contain;background:var(--band);padding:12px;border-radius:3px 3px 0 0}.work .sheet{padding:var(--pad);--pad:24px}.work p{margin:0 0 12px}.work .btn{margin-top:auto}
 .steps{display:grid;grid-template-columns:repeat(3,1fr)}
-.steps div{padding:22px}.steps div:nth-child(1){background:var(--white)}.steps div:nth-child(2){background:var(--yellow)}.steps div:nth-child(3){background:var(--pink)}
+.steps div{padding:22px}.steps div:nth-child(1){background:var(--white)}.steps div:nth-child(2){background:var(--step2)}.steps div:nth-child(3){background:var(--step3)}
 .steps p{margin:0}
-@media(max-width:780px){.hero,.work,.steps{grid-template-columns:1fr}}
+@media(max-width:780px){.work,.steps{grid-template-columns:1fr}}
 </style></head><body>
 <header class="top"><strong>Bryan Serino</strong><a href="https://github.com/bseri0">GitHub</a></header>
-<main>
-<div class="hero"><div><h1>From paper and spreadsheets to answers.</h1>
+<div class="banner"><div><div><h1>Data and automation projects</h1>
+<p class="slogan">From paper and spreadsheets to answers.</p>
 <p class="lede">I build small data systems that take in messy records, check them, and show what needs attention. The demos below run in your browser, so you can try them.</p>
-<a class="btn" href="voice/">Try the voice demo</a></div>
-<div class="form" aria-hidden="true"><div class="p"><b>Finished copy</b></div><div class="y"><b>Checked copy</b></div>
-<div class="w"><b>Job log</b><span>12/3 &nbsp;Millar Plumbing</span><span>brakes &nbsp;$420 &nbsp;pd?</span><span>Dec 4 &nbsp;Tom Oakly</span><span>oil chg &nbsp;89.5</span><span>12/4 &nbsp;Miller Plumbng</span></div></div></div>
-
+<a class="btn" href="voice/">Try the voice demo</a></div><img src="art/home.svg" width="360" height="220" alt=""></div></div>
+<main>
 <section><h2>Projects</h2><div class="work">
-<article class="sheet"><h3>Voice request to work order</h3><p class="small">The problem: Someone has to listen to every voicemail and type it up.</p><p>A customer says what they need. It becomes a filled-in form, a call-back list and a weekly summary.</p><a class="btn" href="voice/" aria-label="Try the demo: Voice request to work order">Try the demo</a></article>
-<article class="sheet"><h3>Paper job log to database</h3><p class="small">The problem: Three spellings of one customer, missing amounts and no running total.</p><p>A week of handwritten-style entries becomes clean tables and an answer to "who still owes us money?"</p><a class="btn" href="paper/" aria-label="Try the demo: Paper job log to database">Try the demo</a></article>
-<article class="sheet"><h3>File organizer</h3><p class="small">The problem: Nobody knows which contract is the final one.</p><p>A messy shared folder is sorted by customer with clear names, and you see the plan before anything moves.</p><a class="btn" href="files/" aria-label="See the plan: File organizer">See the plan</a></article>
-<article class="sheet"><h3>Job form to weekly report</h3><p class="small">The problem: Notes get retyped every Friday.</p><p>The crew fills in a short form after each job, and the weekly summary writes itself.</p><a class="btn" href="report/" aria-label="Try the form: Job form to weekly report">Try the form</a></article>
-<article class="sheet"><h3>Spreadsheet health check</h3><p class="small">The problem: The totals are wrong and nobody can see why.</p><p>Drop in a list and see its repeats, blanks and odd values explained in plain English.</p><a class="btn" href="check/" aria-label="Check a list: Spreadsheet health check">Check a list</a></article>
-<article class="sheet"><h3>GPS route map</h3><p class="small">The problem: The tracker shows dots on a map, not what the day cost.</p><p>A week of van GPS shows where the time went, and how many miles a better order would save.</p><a class="btn" href="routes/" aria-label="Open the map: GPS route map">Open the map</a></article>
-<article class="sheet"><h3>Inspection map</h3><p class="small">The problem: Inspection records sit in a binder, with no way to rank them.</p><p>Hydrants, signs and poles on a map, ranked by what needs fixing first.</p><a class="btn" href="inspect/" aria-label="Open the map: Inspection map">Open the map</a></article>
-<article class="sheet"><h3>Vehicle and fleet analytics</h3><p class="small">The problem: Idling burns money, and small faults stay hidden while the vehicle still runs.</p><p>Engine logs from 24 vehicles show what idling costs, and which ones have battery, charging or emissions problems to check.</p><a class="btn" href="fleet/" aria-label="Open the dashboard: Vehicle and fleet analytics">Open the dashboard</a></article>
-<article class="sheet"><h3>SQL Server to spreadsheet</h3><p class="small">The problem: Someone copies the same report by hand every week.</p><p>A short Python script that saves a database query as a file, ready for Power BI or an email.</p><a class="btn" href="../easy-db-export/" aria-label="See the script: SQL Server to spreadsheet">See the script</a></article>
+<article class="sheet"><img class="art" src="art/voice.svg" width="360" height="220" alt=""><h3>Voice request to work order</h3><p class="small">The problem: Someone has to listen to every voicemail and type it up.</p><p>A customer says what they need. It becomes a filled-in form, a call-back list and a weekly summary.</p><a class="btn" href="voice/" aria-label="Try the demo: Voice request to work order">Try the demo</a></article>
+<article class="sheet"><img class="art" src="art/paper.svg" width="360" height="220" alt=""><h3>Paper job log to database</h3><p class="small">The problem: Three spellings of one customer, missing amounts and no running total.</p><p>A week of handwritten-style entries becomes clean tables and an answer to "who still owes us money?"</p><a class="btn" href="paper/" aria-label="Try the demo: Paper job log to database">Try the demo</a></article>
+<article class="sheet"><img class="art" src="art/files.svg" width="360" height="220" alt=""><h3>File organizer</h3><p class="small">The problem: Nobody knows which contract is the final one.</p><p>A messy shared folder is sorted by customer with clear names, and you see the plan before anything moves.</p><a class="btn" href="files/" aria-label="See the plan: File organizer">See the plan</a></article>
+<article class="sheet"><img class="art" src="art/report.svg" width="360" height="220" alt=""><h3>Job form to weekly report</h3><p class="small">The problem: Notes get retyped every Friday.</p><p>The crew fills in a short form after each job, and the weekly summary writes itself.</p><a class="btn" href="report/" aria-label="Try the form: Job form to weekly report">Try the form</a></article>
+<article class="sheet"><img class="art" src="art/check.svg" width="360" height="220" alt=""><h3>Spreadsheet health check</h3><p class="small">The problem: The totals are wrong and nobody can see why.</p><p>Drop in a list and see its repeats, blanks and odd values explained in plain English.</p><a class="btn" href="check/" aria-label="Check a list: Spreadsheet health check">Check a list</a></article>
+<article class="sheet"><img class="art" src="art/routes.svg" width="360" height="220" alt=""><h3>GPS route map</h3><p class="small">The problem: The tracker shows dots on a map, not what the day cost.</p><p>A week of van GPS shows where the time went, and how many miles a better order would save.</p><a class="btn" href="routes/" aria-label="Open the map: GPS route map">Open the map</a></article>
+<article class="sheet"><img class="art" src="art/inspect.svg" width="360" height="220" alt=""><h3>Inspection map</h3><p class="small">The problem: Inspection records sit in a binder, with no way to rank them.</p><p>Hydrants, signs and poles on a map, ranked by what needs fixing first.</p><a class="btn" href="inspect/" aria-label="Open the map: Inspection map">Open the map</a></article>
+<article class="sheet"><img class="art" src="art/fleet.svg" width="360" height="220" alt=""><h3>Vehicle and fleet analytics</h3><p class="small">The problem: Idling burns money, and small faults stay hidden while the vehicle still runs.</p><p>Engine logs from 24 vehicles show what idling costs, and which ones have battery, charging or emissions problems to check.</p><a class="btn" href="fleet/" aria-label="Open the dashboard: Vehicle and fleet analytics">Open the dashboard</a></article>
+<article class="sheet"><img class="art" src="art/export.svg" width="360" height="220" alt=""><h3>SQL Server to spreadsheet</h3><p class="small">The problem: Someone copies the same report by hand every week.</p><p>A short Python script that saves a database query as a file, ready for Power BI or an email.</p><a class="btn" href="../easy-db-export/" aria-label="See the script: SQL Server to spreadsheet">See the script</a></article>
 </div></section>
 
 <section><h2>How the data moves</h2><div class="steps">

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..700&display=swap">
 <title>Voice request demo</title>
 <meta name="description" content="Speak a service request and watch it become a form, a call list and a weekly summary.">
-<link rel="stylesheet" href="../site.css?v=2">
+<link rel="stylesheet" href="../site.css?v=3">
 <style>
 .mic{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:0 0 14px}
 #talk{font-size:18px;padding:16px 26px;min-height:56px}#talk.on{background:var(--bad);color:var(--white)}
@@ -20,8 +20,10 @@ pre{overflow-x:auto;font-size:14px;line-height:1.5;margin:0}
 @media(max-width:780px){.fields,.stats{grid-template-columns:1fr}}
 </style></head><body>
 <header class="top"><a href="../">All projects</a><a href="https://github.com/bseri0/personal-development/tree/master/portfolio/voice">See the code</a></header>
-<main><h1>Say it once. No voicemail to replay.</h1>
-<p class="lede">A customer describes the job out loud. The page writes it down, fills in the request form and adds it to a list the office can sort, schedule and report on.</p>
+<div class="banner"><div><div><h1>Voice request to work order</h1>
+<p class="slogan">Every call becomes a work order.</p>
+<p class="lede">A customer describes the job out loud. The page writes it down, fills in the request form and adds it to a list the office can sort, schedule and report on.</p></div><img src="../art/voice.svg" width="360" height="220" alt=""></div></div>
+<main>
 
 <section><h2>1. Ask for service</h2><div class="sheet">
 <div class="mic"><button id="talk">Start talking</button><span id="micnote" role="status" class="small">Say your name, number, address and what's wrong. Your browser's online speech service turns it into text.</span></div>
@@ -29,14 +31,14 @@ pre{overflow-x:auto;font-size:14px;line-height:1.5;margin:0}
 <label class="field"><span>What the caller said (you can type here too)</span><textarea id="said" class="box" spellcheck="false"></textarea></label>
 <button class="quiet" id="listen" hidden>Hear it read aloud</button></div></section>
 
-<section><h2>2. The form fills itself in</h2><div class="sheet yellow"><p class="danger" id="danger" hidden>This sounds dangerous. A live system would tell the caller right away: leave the building, then call 911 or the gas company from outside.</p>
+<section><h2>2. The form fills itself in</h2><div class="sheet step2"><p class="danger" id="danger" hidden>This sounds dangerous. A live system would tell the caller right away: leave the building, then call 911 or the gas company from outside.</p>
 <p id="marked"></p><p class="small" id="check" aria-live="polite"></p><form id="form" class="fields" novalidate></form>
 <button id="add">Add to the request list</button> <span id="added" role="status"></span></div></section>
 
 <section><h2>3. The office sees this</h2><div class="sheet"><h3>Waiting for a call back</h3><div class="scroll"><table id="queue"></table></div>
 <p style="margin:16px 0 0"><button class="quiet" id="csv">Download all requests (CSV)</button></p></div></section>
 
-<section><h2>4. The weekly summary</h2><div class="sheet pink"><div class="stats" id="stats"></div><div class="split"><div><h3>By service</h3><div id="svc"></div></div><div><h3>By urgency</h3><div id="urg"></div></div></div>
+<section><h2>4. The weekly summary</h2><div class="sheet step3"><div class="stats" id="stats"></div><div class="split"><div><h3>By service</h3><div id="svc"></div></div><div><h3>By urgency</h3><div id="urg"></div></div></div>
 <p id="words" style="margin:24px 0 0;max-width:none"></p></div></section>
 
 <section class="split"><div><h2>In your business</h2><p>The same steps can sit behind a phone line, a button on a website or an existing voicemail box. Speech becomes text, the text becomes a record, and urgent calls alert someone straight away.</p>

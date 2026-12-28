@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..700&display=swap">
 <title>GPS route map demo</title>
 <meta name="description" content="A week of van GPS on a map: where the time went, and a shorter order for the same stops.">
-<link rel="stylesheet" href="leaflet/leaflet.css"><link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="leaflet/leaflet.css"><link rel="stylesheet" href="../site.css?v=3">
 <style>
 .pick{display:flex;flex-wrap:wrap;gap:12px 28px;margin:0 0 14px}
 .pick fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
@@ -16,20 +16,22 @@
 .side p{font-size:15px;margin:0 0 12px}
 .side ol{list-style:none;margin:0;padding:0;font-size:15px}.side li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--rule);line-height:1.35}
 .side small{color:var(--soft);font-size:14px;display:block}
-.n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#0b0b0b;font:700 13px/1 Archivo,system-ui,sans-serif;border:2px solid var(--white)}
-.n.driven{background:var(--line2)}.n.better{background:#1b64be;color:#fff}.n.odd{background:var(--ink);color:var(--desk)}.n.shop{background:var(--ink);color:var(--desk);width:auto;padding:0 8px;border-radius:13px}
+.n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#0b0b0b;font:700 13px/1 "Public Sans",system-ui,sans-serif;border:2px solid var(--white)}
+.n.driven{background:var(--line2)}.n.better{background:#235f8f;color:#fff}.n.odd{background:var(--ink);color:var(--desk)}.n.shop{background:var(--ink);color:var(--desk);width:auto;padding:0 8px;border-radius:13px}
 .play{display:flex;gap:14px;align-items:center;padding:12px 0 0}.play input{flex:1;accent-color:var(--pen);height:44px}.play output{font-weight:600;min-width:5.2em;font-variant-numeric:tabular-nums}
 .van{width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--white);box-shadow:0 0 0 2px var(--ink)}
 .leaflet-container .leaflet-control-attribution{background:var(--white);color:var(--soft);font-size:12px}.leaflet-control-attribution a{color:var(--pen)}
 .leaflet-bar a,.leaflet-bar a:hover{background:var(--white);color:var(--ink);border-color:var(--rule)}
-.leaflet-tooltip{background:var(--ink);color:var(--desk);border:0;font:14px Archivo,system-ui,sans-serif}.leaflet-tooltip:before{display:none}
+.leaflet-tooltip{background:var(--ink);color:var(--desk);border:0;font:14px "Public Sans",system-ui,sans-serif}.leaflet-tooltip:before{display:none}
 .sheet td{white-space:nowrap}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 @media(max-width:820px){.board{grid-template-columns:1fr}#map{height:440px}.side{max-height:none}.two{grid-template-columns:1fr}}
 </style></head><body>
 <header class="top"><a href="../">All projects</a><a href="https://github.com/bseri0/personal-development/tree/master/portfolio/routes/pipeline">See the code</a></header>
-<main><h1 id="head"></h1>
-<p class="lede" id="lede"></p>
+<div class="banner"><div><div><h1>GPS route map</h1>
+<p class="slogan" id="head"></p>
+<p class="lede" id="lede"></p></div><img src="../art/routes.svg" width="360" height="220" alt=""></div></div>
+<main>
 <section style="margin-top:36px">
 <div class="pick"><fieldset id="days"><legend>Day</legend></fieldset><fieldset id="vans"><legend>Van</legend></fieldset><fieldset id="views"><legend>Route</legend></fieldset></div>
 <div class="board"><div id="map" role="region" aria-label="Map of the selected van's route"></div><div class="side"><h2 id="tname" aria-live="polite"></h2><p id="ttext"></p><ol id="stops"></ol></div></div>
