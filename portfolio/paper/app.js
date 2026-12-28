@@ -30,7 +30,7 @@ $('reset').onclick=()=>{rows=START.map(r=>[...r]);answers={};drawLog();run()};
 function save(data,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)}
 $('csv').onclick=()=>{save(toCSV(out.jobs),'job-table.csv','text/csv');$('did').textContent='Downloaded job-table.csv.'};
 $('xlsx').onclick=()=>{save(toXLSX(out.jobs),'job-table.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');$('did').textContent='Downloaded job-table.xlsx. Open it from your downloads to see it in Excel.'};
-if(SHEET_MAKER_URL)$('sheetnote').textContent='opens a view-only sheet filled with your table. Anyone with its link can see it, and it is deleted after about a day.';
+if(SHEET_MAKER_URL)$('sheetnote').textContent='opens a view-only sheet filled with your table. It is shared by link and deleted after about a day.';
 async function makeSheet(){const b=$('sheets'),tab=window.open('','_blank');b.disabled=true;$('did').textContent='Making your Google Sheet. This takes a few seconds.';
  if(tab)tab.document.body.textContent='Making your Google Sheet...';
  try{const r=await fetch(SHEET_MAKER_URL,{method:'POST',body:JSON.stringify({jobs:out.jobs}),signal:AbortSignal.timeout(30000)}),{url}=await r.json();

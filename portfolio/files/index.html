@@ -17,11 +17,11 @@ pre{overflow-x:auto;font-size:14px;margin:0}
 <header class="top"><a href="../">All projects</a><a href="https://github.com/bseri0/personal-development/tree/master/portfolio/files">See the code</a></header>
 <main><h1>Which contract is the final one?</h1>
 <p class="lede">A shared folder collects copies, versions and files called "scan0007." This sorts them into one folder per customer with clear names, and shows the plan before anything moves.</p>
-<p class="note"><b>Made-up contractor, working rules.</b> These are sample file names, not real files.</p>
 <section><h2>1. The folder today</h2><div class="sheet"><ul id="before"></ul></div></section>
 <section><h2>2. What needs a decision</h2><div class="sheet yellow"><div class="stats" id="stats"></div><div id="asks" aria-live="polite"></div></div></section>
 <section><h2>3. The new folder</h2><div class="sheet pink"><p>Open a customer to see each new name and the old one under it.</p><div id="after"></div><p style="margin:18px 0 0"><button id="csv">Download the plan (CSV)</button></p></div></section>
 <section class="split"><div><h2>How it decides</h2><p>It reads the customer, document type, date and number from each name. If the name has no date, it uses the day the file was last changed.</p><p>Files with identical contents are set aside as duplicates. When there are several versions, the most recently changed one is kept in front and the rest go in "Older versions." Nothing is deleted.</p></div>
 <div><h2>On real files</h2><p>The same rules run as a small command-line tool. It shows the plan first, then copies files to a new folder and leaves the originals alone.</p><div class="sheet"><pre>node organize.js "Shared" "Organized" \
   --customers customers.txt</pre></div></div></section>
+<footer>Demo with sample data.</footer>
 </main><script src="../common.js"></script><script src="rules.js"></script><script src="samples.js"></script><script src="app.js"></script></body></html>

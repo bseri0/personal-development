@@ -17,6 +17,23 @@ Live: https://bseri0.github.io/personal-development/portfolio/
 
 To switch it on, deploy `Code.gs` with its `appsscript.json` as a web app, run `setup` once, then put the web app address in `paper/config.js`.
 
+## About the demos
+
+The public pages keep this short, so the details are here.
+
+**All of them.** The businesses, people and records are made up. The results show how each tool works. They are not results from a client.
+
+| Demo | Good to know |
+|---|---|
+| Voice | Proof of concept. Requests stay in the page and disappear when it closes. If a visitor uses the microphone, their browser may send the sound to its maker (such as Google, Apple or Microsoft) to turn it into text, so please don't use real personal details. Details are picked out by written rules, not an AI model. A live version would need a phone line or web form, a transcription service, a database and alerts. Recording or transcribing calls usually needs the caller's consent, and the rules vary by state. |
+| Paper | The checks run in the browser. Entries stay there unless the visitor chooses Open in Google Sheets, which sends the table to a Google Apps Script. It makes a view-only sheet that anyone with the link can see, and deletes it after about a day. The entries are already typed in. Reading a scan or photo is a separate step. |
+| Files | The page shows sample file names. `organize.js` works on real folders. |
+| Report | Entries stay in the page and disappear when it closes. Nothing is emailed. |
+| Check | The visitor's file is read in the browser and never uploaded. It finds inconsistencies. It can't know whether a price is right or a customer still exists. |
+| Routes | Simulated vans and customers on real Harrisburg, Pennsylvania streets, with some stops deliberately out of order. The street data is old, so don't navigate with it. The shorter order ignores appointments, traffic and job priority, so real savings are usually smaller. |
+| Inspect | The hydrants, signs and poles don't exist. Don't use the map to find a real one. The ranking points are examples. |
+| Fleet | A simulated 24-vehicle fleet with five planted faults. Idle fuel rates are set to match published US Department of Energy figures. The tool doesn't predict breakdowns or replace a mechanic, and some failures give no warning in this data. Cold weather lowers battery voltage, so a live setup should adjust for temperature. The 250-hour service interval is an example. |
+
 ## Run the fleet pipeline
 
 ```

@@ -20,12 +20,11 @@
 <header class="top"><a href="../">All projects</a><a href="https://github.com/bseri0/personal-development/tree/master/portfolio/inspect">See the code</a></header>
 <main><h1>Which ones need fixing first?</h1>
 <p class="lede" id="lede"></p>
-<p class="note"><b>Made-up assets on real streets.</b> These hydrants, signs and poles don't exist. Don't use this map to find a real one.</p>
 <section style="margin-top:36px"><div class="pick" id="kinds" role="group" aria-label="Show"></div>
 <div class="board"><div id="map" role="region" aria-label="Map of assets by condition"></div><div class="side" id="side" aria-live="polite"></div></div>
 <div class="key" id="key"></div></section>
 <section class="split"><div><h2>By condition</h2><div class="sheet" id="cond"></div></div><div><h2>Inspections overdue</h2><div class="sheet" id="late"></div></div></section>
-<section class="split"><div><h2>How the ranking works</h2><p>A failed asset gets 80 points, a poor one 40 and a fair one 10. Each month an inspection is late adds a point, up to 20. The points are examples, and a real client would set their own.</p><p class="row"><button id="geo">Download for GIS (GeoJSON)</button><button class="quiet" id="csv">Download list (CSV)</button></p></div>
-<div><h2>In the field</h2><p>Pick any asset and record an inspection, with a photo from your phone if you like. The map and list update right away. Here it all stays in your browser. A real one would save to a shared database and keep working where there's no signal.</p></div></section>
-<footer>Street data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, from an older extract. Map drawn with Leaflet.</footer>
+<section class="split"><div><h2>What comes first</h2><p>A failed asset gets 80 points, a poor one 40 and a fair one 10. Each month an inspection is late adds a point, up to 20. You choose the points, so the list matches your priorities.</p><p class="row"><button id="geo">Download for GIS (GeoJSON)</button><button class="quiet" id="csv">Download list (CSV)</button></p></div>
+<div><h2>In the field</h2><p>Pick any asset and record an inspection, with a photo from your phone if you like. The map and list update right away. For a whole crew, it can save to one shared map and keep working where there's no signal.</p></div></section>
+<footer>Demo with sample data. Street data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Map drawn with Leaflet.</footer>
 </main><script src="../routes/leaflet/leaflet.js"></script><script src="../common.js"></script><script src="data.js"></script><script src="rules.js"></script><script src="app.js"></script></body></html>

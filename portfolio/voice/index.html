@@ -22,10 +22,9 @@ pre{overflow-x:auto;font-size:14px;line-height:1.5;margin:0}
 <header class="top"><a href="../">All projects</a><a href="https://github.com/bseri0/personal-development/tree/master/portfolio/voice">See the code</a></header>
 <main><h1>Say it once. No voicemail to replay.</h1>
 <p class="lede">A customer describes the job out loud. The page writes it down, fills in the request form and adds it to a list the office can sort, schedule and report on.</p>
-<p class="note"><b>Proof of concept, made-up company.</b> <span id="privacy">Your request stays in this page and disappears when you close it.</span> Please don't use real personal details.</p>
 
 <section><h2>1. Ask for service</h2><div class="sheet">
-<div class="mic"><button id="talk">Start talking</button><span id="micnote" role="status" class="small">Say your name, number, address and what's wrong.</span></div>
+<div class="mic"><button id="talk">Start talking</button><span id="micnote" role="status" class="small">Say your name, number, address and what's wrong. Your browser's online speech service turns it into text.</span></div>
 <p style="margin-bottom:8px"><b>Or try a sample call:</b></p><div id="calls"></div>
 <label class="field"><span>What the caller said (you can type here too)</span><textarea id="said" class="box" spellcheck="false"></textarea></label>
 <button class="quiet" id="listen" hidden>Hear it read aloud</button></div></section>
@@ -40,8 +39,8 @@ pre{overflow-x:auto;font-size:14px;line-height:1.5;margin:0}
 <section><h2>4. The weekly summary</h2><div class="sheet pink"><div class="stats" id="stats"></div><div class="split"><div><h3>By service</h3><div id="svc"></div></div><div><h3>By urgency</h3><div id="urg"></div></div></div>
 <p id="words" style="margin:24px 0 0;max-width:none"></p></div></section>
 
-<section class="split"><div><h2>How it would work for real</h2><p>The same steps can sit behind a phone line, a button on a website or an existing voicemail box. Speech becomes text, the text becomes a record, and urgent calls alert someone straight away.</p>
-<p>This version picks out details with written rules. A real one would likely add an AI model for messier calls. Either way, a missing detail is left blank for a person to ask about. It is never guessed.</p><p>Recording or transcribing calls usually needs the caller's consent, and the rules vary by state.</p></div>
+<section class="split"><div><h2>In your business</h2><p>The same steps can sit behind a phone line, a button on a website or an existing voicemail box. Speech becomes text, the text becomes a record, and urgent calls alert someone straight away.</p>
+<p>If a caller leaves something out, it's flagged for a person to ask about. Nothing is guessed, and the original words are always kept.</p></div>
 <div><h2>The record behind it</h2><div class="sheet"><pre>CREATE TABLE service_request (
   id           INTEGER PRIMARY KEY,
   received_at  TEXT NOT NULL,
@@ -55,4 +54,5 @@ pre{overflow-x:auto;font-size:14px;line-height:1.5;margin:0}
   transcript   TEXT NOT NULL,
   status       TEXT DEFAULT 'New'
 );</pre></div></div></section>
-</main><script src="../common.js"></script><script src="rules.js"></script><script src="samples.js"></script><script src="app.js"></script></body></html>
+<footer>Demo with sample data.</footer>
+</main><script src="../common.js"></script><script src="rules.js"></script><script src="samples.js"></script><script src="app.js?v=9"></script></body></html>

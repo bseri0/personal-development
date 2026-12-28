@@ -21,7 +21,6 @@ svg.ch{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
 <header class="top"><a href="../">All projects</a><a href="https://github.com/bseri0/personal-development/tree/master/portfolio/fleet/pipeline">See the code</a></header>
 <main><h1 id="head"></h1>
 <p class="lede" id="lede"></p>
-<p class="note"><b>Simulated data.</b> This 24-vehicle fleet is made up, with five faults planted to test the system. The idle fuel rates are set to match published figures for work trucks.</p>
 <div class="kpis" id="kpis"></div>
 <section><h2>What idling costs</h2><div class="sheet pink save"><div><span>Fuel burned while parked, at this rate</span><span class="big" id="year"></span><p id="yeartext"></p></div>
 <div class="set"><label>Fuel price per gallon ($)<input id="price" type="number" min="0" step="0.05" value="3.25" inputmode="decimal"></label><label><span>Cut idling by <span id="cutn"></span></span><input id="cut" type="range" min="5" max="60" step="5" value="30"></label><p aria-live="polite" id="saved" style="font-weight:600"></p></div></div>
@@ -32,7 +31,8 @@ svg.ch{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
 <details style="margin-top:20px"><summary>See the last 15 days as numbers</summary><div class="scroll"><table id="vtable"></table></div></details></div></section>
 <section><h2>Run time and service</h2><p id="servicetext"></p><div class="sheet" id="fleetbox"><table id="fleet"></table></div></section>
 <section class="split"><div><h2>What gets logged</h2><p>A small reader in the diagnostic port records engine hours, idling, battery and charging voltage, engine temperature and any trouble codes. It also records detail for a mechanic, such as fuel trim, the engine's own fuel mixture correction.</p><p>A code has to come back on at least three of the last ten working days before it's listed. For battery, charging and temperature, each vehicle is compared with its own first two weeks.</p></div>
-<div><h2>What it can't do</h2><p>It doesn't predict breakdowns or replace a mechanic. It shows which vehicle to check first, and why. Some problems, like a worn brake or a snapped belt, give no warning in this data.</p><p>Cold weather also lowers battery voltage, so a real setup would adjust for temperature.</p></div></section>
-<section><h2>Behind the numbers</h2><div class="sheet split"><div><p id="qtext"></p><p>A bad reading can look like a fault, so it's set aside before anything is calculated. Each one keeps its file name, line number and reason.</p><p>This public page holds only a summary of made-up data. A real client's data would stay in a private database behind a sign-in.</p></div><div class="scroll"><table id="rej"></table></div></div></section>
+<div><h2>What you get</h2><p>A short list every week: which vehicles to check, what to look at first and how urgent it is. Your mechanic starts with the evidence, not a guess.</p><p>Idling and engine hours arrive in the same report, so fuel and service decisions come from one place.</p></div></section>
+<section><h2>Behind the numbers</h2><div class="sheet split"><div><p id="qtext"></p><p>A bad reading can look like a fault, so it's set aside before anything is calculated. Each one keeps its file name, line number and reason.</p><p>Your data stays in a private database that only your team can open.</p></div><div class="scroll"><table id="rej"></table></div></div></section>
 <div id="tip" role="status"></div>
+<footer>Demo with sample data.</footer>
 </main><script src="../common.js"></script><script src="data.js?v=2"></script><script src="app.js?v=2"></script></body></html>

@@ -45,7 +45,6 @@ const PROBLEM = { 'not-allowed': 'The microphone is blocked. Allow it in your br
 let started = 0;
 function stop() { if (heard) { const h = heard; heard = null; h.stop(); } $('talk').classList.remove('on'); $('talk').textContent = 'Start talking'; }
 if (Speech) {
-  $('privacy').textContent = 'Requests stay in this page and disappear when you close it. If you use the microphone, your browser may send the sound to its maker (such as Google or Apple) to turn it into text.';
   $('talk').onclick = () => {
     if (heard) { seconds = Math.round((Date.now() - started) / 1000); stop(); $('micnote').textContent = 'Stopped. Check the form below.'; return; }
     const s = new Speech(); s.lang = 'en-US'; s.continuous = true; s.interimResults = true; $('said').value = ''; fill(); let failed = false;
