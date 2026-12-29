@@ -43,16 +43,28 @@ $('csv').onclick = () => save(toCSV([['received_at', 'name', 'phone', 'address',
 const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
 // Phones often let only one thing use the microphone at a time, so there the recording is used only after the service has failed.
 const phone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-let service = !!Speech, session = null, worker = null;
+let service = !!Speech, session = null, worker = null, chosen = '';
+// Echo and noise clean-up are off because on some computers they silence the microphone altogether.
+const openMic = id => navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true, ...(id && { deviceId: { exact: id } }) } });
+// The meter plays nothing, so it asks for no speaker. A sleeping or missing speaker would otherwise stop it.
+function meter(stream) {
+  let ctx; try { ctx = new AudioContext({ sinkId: { type: 'none' } }); } catch { ctx = new AudioContext(); } ctx.resume();
+  const an = ctx.createAnalyser(), buf = new Float32Array(an.fftSize = 8192), src = ctx.createMediaStreamSource(stream); src.connect(an);
+  return { ctx, src, level() { an.getFloatTimeDomainData(buf); let m = 0; for (const x of buf) m = Math.max(m, Math.abs(x)); return m; } };
+}
 const note = t => { $('micnote').textContent = t; };
 const micProblem = e => e.name === 'NotAllowedError' || e.name === 'SecurityError' ? 'The microphone is blocked for this page. Click the icon beside the web address, allow the microphone, then try again.' : e.name === 'NotFoundError' ? 'No microphone was found. Plug one in, type below or try a sample.' : e.name === 'NotReadableError' ? 'Another program is using the microphone. Close it and try again.' : 'The microphone could not start. Type below or try a sample.';
 function buttons(on) { $('talk').classList.toggle('on', on); $('talk').textContent = on ? 'Stop' : 'Start talking'; $('level').hidden = !on || !session?.stream; }
-function close(s) { clearInterval(s.timer); s.stream?.getTracks().forEach(t => t.stop()); s.ctx?.close(); }
+function close(s) { clearInterval(s.timer); s.stream?.getTracks().forEach(t => t.stop()); s.meter?.ctx.close(); }
 // Leaves the current recording and ignores anything it still returns.
 function stop() { const s = session; if (!s) return; session = null; s.live = false; try { s.speech?.abort(); } catch {} if (s.rec?.state === 'recording') s.rec.stop(); close(s); buttons(false); }
-function listMics(current) {
-  navigator.mediaDevices.enumerateDevices().then(all => { const mics = all.filter(d => d.kind === 'audioinput' && d.deviceId);
-    $('mics').innerHTML = mics.map(d => `<option value="${esc(d.deviceId)}"${d.label === current ? ' selected' : ''}>${esc(d.label || 'Microphone')}</option>`).join(''); $('micpick').hidden = mics.length < 2; });
+async function listMics(id) {
+  const mics = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audioinput' && d.deviceId);
+  $('mics').innerHTML = mics.map(d => `<option value="${esc(d.deviceId)}">${esc(d.label || 'Microphone')}</option>`).join(''); $('mics').value = id || mics[0]?.deviceId; $('micpick').hidden = !mics.length; $('hunt').hidden = mics.length < 2; return mics;
+}
+// What the page actually saw, so a problem can be traced without guessing.
+function details(s, extra = '') {
+  const t = s.track; $('micinfo').textContent = `Details: ${[t?.label || 'browser default microphone', `loudest sound ${(s.peak * 100).toFixed(1)}%`, t?.muted && 'muted by the computer', s.meter && s.meter.ctx.state === 'suspended' && 'meter asleep', `speech service ${!Speech ? 'not in this browser' : s.words ? 'working' : s.failed || 'no reply'}`, extra].filter(Boolean).join(', ')}.`;
 }
 function startService(s, track) {
   const r = s.speech = new Speech(); r.lang = 'en-US'; r.continuous = true; r.interimResults = true; const before = s.words;
@@ -66,17 +78,19 @@ async function begin() {
   const s = session = { words: '', live: true, tries: 0, peak: 0, chunks: [], began: Date.now() };
   $('said').value = ''; fill(); buttons(true); note('Waiting for the microphone. If your browser asks, choose Allow.');
   if (!phone || !service) {
-    try {
-      const id = $('mics').value; s.stream = await navigator.mediaDevices.getUserMedia({ audio: id ? { deviceId: { ideal: id } } : true });
-    } catch (e) { if (session === s) { session = null; buttons(false); note(micProblem(e)); } return; }
+    try { s.stream = await openMic(chosen); }
+    catch (e) {
+      const name = $('mics').selectedOptions[0]?.text;
+      if (session === s) { session = null; buttons(false); note(chosen && e.name !== 'NotAllowedError' ? `"${name}" would not open. Close anything else using it, or pick another.` : micProblem(e)); $('micinfo').textContent = `Details: ${e.name}, ${e.message}`; } return;
+    }
     if (session !== s) return close(s);
-    const track = s.stream.getAudioTracks()[0]; listMics(track.label); s.began = Date.now();
-    s.ctx = new AudioContext(); s.ctx.resume(); const an = s.ctx.createAnalyser(), buf = new Float32Array(an.fftSize = 1024); s.ctx.createMediaStreamSource(s.stream).connect(an);
+    const track = s.track = s.stream.getAudioTracks()[0]; listMics(track.getSettings().deviceId); s.began = Date.now(); s.meter = meter(s.stream);
     s.rec = new MediaRecorder(s.stream); s.rec.ondataavailable = e => s.chunks.push(e.data); s.rec.start(1000);
     let loud = 0; s.timer = setInterval(() => {
-      an.getFloatTimeDomainData(buf); const v = Math.max(...buf.map(Math.abs)); s.peak = Math.max(s.peak, v); if (v > .03) loud++; $('level').value = Math.min(1, Math.sqrt(v) * 1.4);
+      const v = s.meter.level(); s.peak = Math.max(s.peak, v); if (v > .03) loud++; $('level').value = Math.min(1, Math.sqrt(v) * 1.4);
       const t = Date.now() - s.began; if (s.words) return;
-      if (t > 4000 && s.peak < .01) note(`No sound is coming from "${track.label || 'this microphone'}". Check that it isn't muted, or pick another below.`);
+      if (t > 3000) details(s);
+      if (t > 4000 && s.peak < .01) note(track.muted ? 'Your computer has this microphone muted for the browser. Check the mute key and the privacy settings for the microphone.' : 'No sound from this microphone yet. Pick another below, or press "Find the one that hears me".');
       else if (t > 6000 && loud > 10) note('I can hear you. Press Stop when you finish and the words will appear.');
     }, 100);
     buttons(true); note('Listening. Press Stop when you finish.'); if (service) startService(s, track);
@@ -86,18 +100,20 @@ async function finish() {
   const s = session; s.live = false; seconds = Math.round((Date.now() - s.began) / 1000); buttons(false); $('talk').disabled = true; note('Finishing up.');
   const recorded = s.rec && new Promise(ok => { s.rec.onstop = ok; s.rec.stop(); });
   if (s.speech && !s.failed) await new Promise(ok => { s.done = ok; setTimeout(ok, 1500); try { s.speech.stop(); } catch { ok(); } });
-  await recorded; const quiet = s.peak < .01; close(s); $('talk').disabled = false; if (session !== s) return;
+  await recorded; details(s); close(s); $('talk').disabled = false; if (session !== s) return;
   if (s.words) { session = null; return note('Stopped. Check the form below.'); }
   if (!s.rec) { session = null; service = false; return note("Your browser's speech service returned nothing. Press Start talking again and this page will record you instead."); }
-  if (quiet) { session = null; return note('No sound reached this page. Check that the microphone is not muted, or pick another below.'); }
-  service = false; // It heard sound and returned nothing, so skip it next time.
-  note('Turning your recording into text on this device.');
   try {
-    const data = await new Blob(s.chunks, { type: s.rec.mimeType }).arrayBuffer(), audio = await new OfflineAudioContext(1, 16000, 16000).decodeAudioData(data);
-    const text = await transcribe(audio.getChannelData(0), m => { if (session === s) note(m); }); if (session !== s) return; session = null;
+    const data = await new Blob(s.chunks, { type: s.rec.mimeType }).arrayBuffer(), audio = await new OfflineAudioContext(1, 16000, 16000).decodeAudioData(data), sound = audio.getChannelData(0);
+    // Judge silence by the recording itself, not the meter, then even out a quiet one.
+    let top = 0; for (const x of sound) top = Math.max(top, Math.abs(x)); s.peak = top; details(s, `recorded ${audio.duration.toFixed(0)} seconds`);
+    if (top < .004) { session = null; return note('The recording is silent. Pick another microphone, or press "Find the one that hears me".'); }
+    for (let i = 0; i < sound.length; i++) sound[i] *= .9 / top;
+    service = false; note('Turning your recording into text on this device.');
+    const text = await transcribe(sound, m => { if (session === s) note(m); }); if (session !== s) return; session = null;
     if (!text) return note('No words were found in that recording. Try again a little closer to the microphone.');
     $('said').value = text; fill(); note('Done. Check the form below.');
-  } catch { if (session === s) { session = null; note('That recording could not be turned into text. Check your internet connection, type below or try a sample.'); } }
+  } catch (e) { if (session === s) { session = null; details(s, String(e?.message || e)); note('That recording could not be turned into text. Check your internet connection, type below or try a sample.'); } }
 }
 function transcribe(samples, say) {
   worker ||= new Worker('transcribe.js?v=1', { type: 'module' });
@@ -109,6 +125,17 @@ function transcribe(samples, say) {
 }
 if (navigator.mediaDevices?.getUserMedia && window.MediaRecorder || Speech) $('talk').onclick = () => { if (session?.live) finish(); else { stop(); begin(); } };
 else { $('talk').disabled = true; note("This browser can't record sound. Type below or try a sample."); }
-$('mics').onchange = () => { if (session?.live) { stop(); begin(); } };
+$('mics').onchange = () => { chosen = $('mics').value; if (session?.live) { stop(); begin(); } };
+// Opens every microphone while the visitor talks and keeps the one that heard the most.
+$('hunt').onclick = async () => {
+  stop(); $('hunt').disabled = $('talk').disabled = true; note('Keep talking for a few seconds.');
+  const seen = [];
+  for (const d of await listMics(chosen)) { if (d.deviceId === 'default' || d.deviceId === 'communications') continue; try { const stream = await openMic(d.deviceId); seen.push({ id: d.deviceId, label: d.label, stream, m: meter(stream), peak: 0 }); } catch (e) { seen.push({ label: d.label, peak: 0, bad: e.name }); } }
+  for (let i = 0; i < 40; i++) { await new Promise(ok => setTimeout(ok, 100)); if (i > 4) for (const x of seen) if (x.m) x.peak = Math.max(x.peak, x.m.level()); }
+  for (const x of seen) { x.stream?.getTracks().forEach(t => t.stop()); x.m?.ctx.close(); }
+  const best = seen.sort((x, y) => y.peak - x.peak)[0]; $('hunt').disabled = $('talk').disabled = false;
+  $('micinfo').textContent = 'Details: ' + seen.map(x => `${x.label} ${x.bad || (x.peak * 100).toFixed(1) + '%'}`).join(', ') + '.';
+  if (best && best.peak >= .01) { $('mics').value = chosen = best.id; note(`"${best.label}" hears you best. Press Start talking.`); } else note('None of the microphones sent any sound to this page. Your browser may be blocked from using them in your computer\'s privacy settings.');
+};
 if (window.speechSynthesis) { $('listen').hidden = false; $('listen').onclick = () => { speechSynthesis.cancel(); if ($('said').value.trim()) speechSynthesis.speak(new SpeechSynthesisUtterance($('said').value)); }; }
 $('said').value = CALLS[0].text; seconds = Math.round(CALLS[0].text.split(' ').length / 2.4); fill(); office();
