@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Transcription check</title></head><body>
+<h1>Transcription check</h1><p>Runs a computer-voiced recording through the same backup speech reader the voice demo uses.</p>
+<button id="go">Run</button> <p id="out" role="status"></p>
+<script>
+go.onclick = async () => {
+  const t = Date.now(), data = await (await fetch('test_call.mp3')).arrayBuffer(), audio = await new OfflineAudioContext(1, 16000, 16000).decodeAudioData(data);
+  const w = new Worker('transcribe.js?v=1', { type: 'module' }); w.onerror = e => { out.textContent = 'FAIL ' + e.message; };
+  w.onmessage = ({ data: d }) => { out.textContent = d.text != null ? `DONE in ${Math.round((Date.now() - t) / 1000)} s: ${d.text}` : JSON.stringify(d); };
+  w.postMessage(audio.getChannelData(0));
+};
+</script></body></html>

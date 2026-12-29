@@ -7,6 +7,7 @@
 <style>
 .mic{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:0 0 14px}
 #talk{font-size:18px;padding:16px 26px;min-height:56px}#talk.on{background:var(--bad);color:var(--white)}
+#level{display:block;width:100%;max-width:320px;height:14px;margin:0 0 14px}#level[hidden],#micpick[hidden]{display:none}#micpick{max-width:420px}
 #said{min-height:150px;line-height:1.55;resize:vertical;font-size:18px}
 #calls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}#calls button{padding:10px 14px}
 #marked{font-size:18px;line-height:2;max-width:none;margin:0 0 8px}
@@ -26,7 +27,8 @@ pre{overflow-x:auto;font-size:14px;line-height:1.5;margin:0}
 <main>
 
 <section><h2>1. Ask for service</h2><div class="sheet">
-<div class="mic"><button id="talk">Start talking</button><span id="micnote" role="status" class="small">Say your name, number, address and what's wrong. Your browser's online speech service turns it into text.</span></div>
+<div class="mic"><button id="talk">Start talking</button><span id="micnote" role="status" class="small">Say your name, number, address and what's wrong. Your browser's online speech service turns it into text. If it doesn't answer, this page does it on your device.</span></div>
+<meter id="level" min="0" max="1" aria-label="Microphone level" hidden></meter><label class="field" id="micpick" hidden><span>Microphone</span><select id="mics"></select></label>
 <p style="margin-bottom:8px"><b>Or try a sample call:</b></p><div id="calls"></div>
 <label class="field"><span>What the caller said (you can type here too)</span><textarea id="said" class="box" spellcheck="false"></textarea></label>
 <button class="quiet" id="listen" hidden>Hear it read aloud</button></div></section>
@@ -57,4 +59,4 @@ pre{overflow-x:auto;font-size:14px;line-height:1.5;margin:0}
   status       TEXT DEFAULT 'New'
 );</pre></div></div></section>
 <footer>Demo with sample data.</footer>
-</main><script src="../common.js"></script><script src="rules.js"></script><script src="samples.js"></script><script src="app.js?v=9"></script></body></html>
+</main><script src="../common.js"></script><script src="rules.js"></script><script src="samples.js"></script><script src="app.js?v=10"></script></body></html>
